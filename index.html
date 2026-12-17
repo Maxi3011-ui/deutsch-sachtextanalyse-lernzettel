@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="disabled-adaptations" content="watch">
+<meta name="theme-color" content="#111213">
+<title>Deutsch · Sachtextanalyse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2386b6ea'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='bold' fill='%230d0f12'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111213;
+    --ink: #eceae6;
+    --text: #d2d0cb;
+    --muted: #8a8a86;
+    --faint: #2a2b2c;
+    --accent: #86b6ea;
+    --serif: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { max-width: 640px; margin: 0 auto; padding: 0 22px 96px; }
+  b, strong { color: var(--ink); font-weight: 600; }
+  h1, h2, h3, h4, .toc-kap, .def p, .muster p { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+
+  /* Kopfleiste: zeigt den aktuellen Abschnitt */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 0 -22px; padding: 10px 22px; background: rgba(17,18,19,.94);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .bar .wo { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.85rem; color: var(--muted); }
+  .bar .wo em { font-style: normal; color: var(--accent); font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .bar a {
+    flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+    border-radius: 999px; background: #1e2022; color: var(--ink);
+    text-decoration: none; font-size: 0.8rem; font-weight: 600;
+  }
+
+  /* Titel */
+  header { padding: 40px 0 8px; }
+  header .fach { margin: 0 0 6px; color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: .02em; }
+  header h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 2.3rem; line-height: 1.08; color: var(--ink); letter-spacing: -.01em; }
+
+  /* Inhaltsverzeichnis: große Kacheln */
+  #inhalt { scroll-margin-top: 56px; padding-top: 24px; }
+  .toc-kap { margin: 22px 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: .03em; text-transform: uppercase; }
+  .kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kacheln a {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    min-height: 64px; padding: 10px 12px; border-radius: 14px; background: #1c1e20;
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.2;
+    -webkit-hyphens: manual; hyphens: manual;
+  }
+  .kacheln a:active { background: #282b2e; }
+  .kacheln a span { color: var(--accent); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+  /* Kapitel */
+  .kapitel { margin: 96px 0 0; }
+  .kapitel small { display: block; font-family: var(--serif); color: var(--accent); font-size: 3rem; line-height: 1; font-weight: 600; }
+  .kapitel h2 { margin: 10px 0 0; font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
+
+  /* Abschnitte */
+  section { scroll-margin-top: 52px; margin-top: 48px; padding-top: 28px; border-top: 1px solid #2d2f31; }
+  section > h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.2; color: var(--ink); }
+  section > h3 .nr { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 0.85rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  h4 { margin: 38px 0 10px; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; color: var(--accent); }
+  h4 .ab { font-family: var(--sans); font-size: 0.75em; color: var(--muted); font-weight: 600; margin-right: 2px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.1em; }
+  ol { padding-left: 1.4em; }
+  li { margin: 0 0 8px; padding-left: 2px; }
+  li::marker { color: var(--muted); }
+  ul ul { margin: 8px 0 0; }
+  a.q { color: var(--accent); text-decoration: none; white-space: nowrap; }
+
+  /* Definitionen: größer gesetzt, ohne Kasten */
+  .def { margin: 0 0 16px; }
+  .def p { font-family: var(--serif); font-size: 1.12rem; line-height: 1.55; color: var(--ink); }
+  .def p b { font-weight: 700; }
+
+  /* Begriff + Erklärung */
+  .paare { margin: 0 0 14px; }
+  .paare > div { margin: 0 0 16px; }
+  .paare > div > b:first-child { display: block; margin-bottom: 2px; color: var(--ink); }
+  .paare ul { margin: 6px 0 0; }
+  .paare .w { display: block; color: var(--muted); }
+  .paare .bsp { display: block; font-style: italic; }
+
+  /* Musteraufsatz */
+  .ml { margin: 18px 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .muster { margin: 0 0 16px; }
+  .muster p { font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; color: var(--ink); margin-bottom: 10px; }
+  .muster p b { font-weight: 700; color: var(--accent); }
+
+  /* Satzbausteine */
+  .sb li { font-family: var(--serif); color: var(--ink); }
+
+  /* Apple Watch: große Schrift, große Tippflächen */
+  @media (max-width: 230px) {
+    body { font-size: 14px; line-height: 1.38; -webkit-hyphens: auto; hyphens: auto; }
+    .shell { padding: 0 6px 40px; }
+    .bar { margin: 0 -6px; padding: 5px 6px; gap: 6px; }
+    .bar .wo { font-size: 0.78rem; }
+    .bar .wo em { margin-right: 3px; }
+    .bar a { min-height: 38px; padding: 0 11px; font-size: 0.8rem; }
+    header { padding: 12px 0 2px; }
+    header .fach { font-size: 0.78rem; margin-bottom: 2px; }
+    header h1 { font-size: 1.1rem; }
+    #inhalt { padding-top: 8px; scroll-margin-top: 48px; }
+    .toc-kap { margin: 14px 0 5px; font-size: 0.78rem; }
+    .kacheln { grid-template-columns: 1fr 1fr; gap: 5px; }
+    .kacheln a { min-height: 52px; padding: 7px 8px; font-size: 0.85rem; border-radius: 11px; }
+    .kacheln a span { font-size: 0.78rem; }
+    .kapitel { margin-top: 36px; padding: 10px 8px; border-radius: 12px; background: #182330; }
+    .kapitel small { font-size: 1.3rem; }
+    .kapitel h2 { margin-top: 2px; font-size: 1rem; }
+    section { scroll-margin-top: 48px; margin-top: 20px; padding-top: 0; border-top: 0; }
+    section > h3 { margin: 0 0 8px; padding: 8px; border-radius: 10px; background: #1e2022; font-size: 1.05rem; line-height: 1.2; }
+    section > h3 .nr { font-size: 0.78rem; margin-bottom: 2px; }
+    h4 { margin: 16px 0 5px; font-size: 0.95rem; }
+    p { margin-bottom: 7px; }
+    ul { padding-left: 0.95em; margin-bottom: 7px; }
+    ol { padding-left: 1.3em; margin-bottom: 7px; }
+    li { margin-bottom: 4px; }
+    ul ul { margin-top: 4px; }
+    .def { margin-bottom: 8px; }
+    .def p { font-size: 0.95rem; line-height: 1.38; }
+    .paare > div { margin-bottom: 8px; }
+    .ml { margin: 10px 0 2px; font-size: 0.78rem; }
+    .muster { margin-bottom: 8px; }
+    .muster p { font-size: 0.95rem; line-height: 1.38; margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="bar"><span class="wo" id="wo"></span><a href="#inhalt">Inhalt</a></div>
+
+<header>
+  <p class="fach">Deutsch · 11</p>
+  <h1>Sachtext&shy;analyse</h1>
+</header>
+
+<nav id="inhalt" class="toc">
+  <div class="toc-kap">Grundlagen</div>
+  <div class="kacheln">
+    <a href="#definition"><span>A</span>Definition &amp; Ziel</a>
+    <a href="#schritte"><span>B</span>6 Arbeits&shy;schritte</a>
+    <a href="#gliederung"><span>C</span>Gliederung</a>
+  </div>
+  <div class="toc-kap">Aufsatz</div>
+  <div class="kacheln">
+    <a href="#einleitung"><span>1</span>Einleitung</a>
+    <a href="#inhalt-aufbau"><span>2</span>Inhalt &amp; Aufbau</a>
+    <a href="#bewertung"><span>3</span>Bewertung</a>
+    <a href="#intention"><span>4</span>Adressat &amp; Intention</a>
+    <a href="#sprache"><span>5</span>Sprache</a>
+    <a href="#schluss"><span>6</span>Schluss</a>
+  </div>
+  <div class="toc-kap">Werkzeug</div>
+  <div class="kacheln">
+    <a href="#argumente"><span>W1</span>Argument&shy;typen</a>
+    <a href="#stilmittel"><span>W2</span>Stilmittel</a>
+    <a href="#zitieren"><span>W3</span>Zitieren &amp; Verknüpfen</a>
+  </div>
+</nav>
+
+<div class="kapitel"><small>I</small><h2>Grundlagen</h2></div>
+
+<section id="definition">
+  <h3><span class="nr">A</span>Definition und Ziel</h3>
+
+  <h4><span class="ab">A ›</span> Definition</h4>
+  <div class="def">
+    <p>Eine <b>Sachtextanalyse</b> ist eine bestimmte Form der Textanalyse, in der ein Sachtext in Hinblick auf <b>Inhalt, Struktur und Sprache sowie Aussageabsicht</b> untersucht wird.</p>
+  </div>
+  <ul>
+    <li><b>Sachtexte</b> (pragmatische Texte) sind non-fiktionale Texte. Ihre Funktion: Informationen und Fakten zu einem bestimmten Sachverhalt liefern.</li>
+    <li>Beispiele: Zeitungsartikel wie Reportage, Kommentar oder Interview, wissenschaftliche Ausführungen, Gesetzestexte.</li>
+  </ul>
+
+  <h4><span class="ab">A ›</span> Ziel</h4>
+  <div class="def">
+    <p>Herausarbeiten, welche <b>Intention</b> der Verfasser mit seinem Text verfolgt und <b>wie</b> er sie erreicht: durch den Einsatz bestimmter stilistischer Mittel, den Aufbau des Textes und die Zielgruppenansprache.</p>
+  </div>
+  <ul>
+    <li>Weit mehr als eine reine Zusammenfassung des Inhalts.</li>
+    <li>Gleicht in der Zielsetzung der Analyse fiktionaler Texte.</li>
+  </ul>
+
+  <h4><span class="ab">A ›</span> Was die Analyse leistet</h4>
+  <ul>
+    <li>über <b>wesentliche Aussagen</b> des Textes informieren</li>
+    <li>die <b>gedankliche Struktur</b> erschließen</li>
+    <li>die <b>Ergebnisse</b> der Analyse der in der Aufgabenstellung geforderten oder selbst gewählten Aspekte darlegen</li>
+    <li>Ausgangspunkt: Ermittlung der <b>Textsorte und ihrer Funktion</b> sowie der bestimmenden <b>Darstellungsweise</b> (sprachlich-stilistische Gestaltung)</li>
+  </ul>
+
+  <h4><span class="ab">A ›</span> Textsorten und Funktion</h4>
+  <div class="paare">
+    <div><b>Kommentar</b>meinungsbetont; bewertet ein aktuelles Thema und will überzeugen</div>
+    <div><b>Glosse</b>kurzer, zugespitzter, oft ironischer Meinungstext</div>
+    <div><b>Bericht / Nachricht</b>informiert sachlich, ohne Wertung</div>
+    <div><b>Reportage</b>informiert anschaulich, mit persönlichen Eindrücken</div>
+    <div><b>Interview</b>Gespräch in Frage und Antwort</div>
+    <div><b>Essay</b>subjektive, gedanklich freie Auseinandersetzung mit einem Thema</div>
+    <div><b>Rede</b>spricht Zuhörer direkt an; will überzeugen oder zum Handeln bewegen</div>
+  </div>
+  <p>Funktionen eines Sachtextes: <b>informieren</b>, <b>überzeugen</b> oder einen <b>Sachverhalt klären</b>.</p>
+
+  <h4><span class="ab">A ›</span> Abgrenzung zu anderen Fächern</h4>
+  <ul>
+    <li><b>Geschichte:</b> Quellenanalyse.</li>
+    <li><b>Sozialwissenschaften:</b> Argumentationsstruktur wird erarbeitet, der Aspekt Sprache ist irrelevant.</li>
+    <li><b>Deutsch:</b> Die sprachliche Gestaltung gehört immer dazu.</li>
+  </ul>
+
+  <h4><span class="ab">A ›</span> Vorgehen: vom Allgemeinen zum Detail</h4>
+  <ul>
+    <li>Erst den Text in Sinnabschnitte gliedern, dann rhetorische Mittel heraussuchen.</li>
+    <li>Die Analyse wird dadurch für den Leser nachvollziehbar und verständlich.</li>
+    <li>Die Aussageabsicht erschließt sich Schritt für Schritt im Lauf der Analyse; sie muss nicht schon beim ersten Lesen erfasst sein.</li>
+  </ul>
+</section>
+
+<section id="schritte">
+  <h3><span class="nr">B</span>Sechs Arbeitsschritte</h3>
+
+  <h4><span class="ab">B ›</span> 1. Erstes Textverständnis festhalten – Aufgabenstellung erfassen</h4>
+  <ul>
+    <li>Aufgabenstellung klären</li>
+    <li>Textsorte, Autor, Titel, Quelle des Textes erfassen und einordnen</li>
+    <li>Thema und Inhalt des Textes erfassen</li>
+  </ul>
+
+  <h4><span class="ab">B ›</span> 2. Text aspektorientiert untersuchen</h4>
+  <ul>
+    <li>Text unter den vorgegebenen bzw. gewählten Aspekten analysieren</li>
+    <li>Zielgruppe und Aussageabsicht ermitteln</li>
+    <li>Text gründlich untersuchen und Ergebnisse der Analyse schriftlich festhalten</li>
+  </ul>
+
+  <h4><span class="ab">B ›</span> 3. Eigene Position entwickeln</h4>
+  <ul>
+    <li>These und Position des Autors formulieren</li>
+    <li>Argumentation des Textes kritisch prüfen</li>
+    <li>eigenen Verstehensentwurf formulieren</li>
+  </ul>
+
+  <h4><span class="ab">B ›</span> 4. Schreibplan / Gliederung erstellen</h4>
+  <ul>
+    <li><b>Schreibplan:</b> wichtig für die Planung des Schreibprozesses, dient der eigenen Übersicht.</li>
+    <li><b>Gliederung:</b> kann diese Funktion ebenso erfüllen, kann aber auch am Ende des Schreibprozesses erstellt oder angepasst werden – zur Information des Lesers.</li>
+    <li>Formale Vorgaben beachten: Einhaltung eines Systems (z. B. numerisch, alphanumerisch).</li>
+  </ul>
+
+  <h4><span class="ab">B ›</span> 5. Analyse verfassen</h4>
+  <ul>
+    <li>Thesen und Argumente in eigenen Worten und präzise formulieren</li>
+    <li>sachlich schreiben und Fachbegriffe korrekt verwenden</li>
+    <li>gedankliche Zusammenhänge konsequent durch sprachliche Verknüpfungen ausdrücken</li>
+    <li>eigene Urteile begründen</li>
+    <li>passende und korrekt zitierte Textbelege einführen</li>
+  </ul>
+
+  <h4><span class="ab">B ›</span> 6. Analyse überarbeiten</h4>
+  <p>In drei gesonderten Durchgängen prüfen:</p>
+  <ol>
+    <li>sachliche Richtigkeit</li>
+    <li>Sichtbarmachung gedanklicher Zusammenhänge durch sprachliche Verknüpfungen</li>
+    <li>sprachliche Richtigkeit</li>
+  </ol>
+</section>
+
+<section id="gliederung">
+  <h3><span class="nr">C</span>Gliederung des Aufsatzes</h3>
+
+  <h4><span class="ab">C ›</span> Drei Teile</h4>
+  <div class="paare">
+    <div><b>Einleitung</b>
+      <ul>
+        <li>etwa zwei bis drei einleitende Sätze mit den wichtigsten Textinformationen</li>
+        <li>Autor, Titel, Thema, Textsorte, Quelle, vertretene Position und These benennen und einordnen</li>
+        <li>Überleitung und Hinführung zum zu analysierenden Text</li>
+      </ul></div>
+    <div><b>Hauptteil</b>
+      <ul>
+        <li>Kernaussage und Sinnabschnitte</li>
+        <li>ausführlichere inhaltliche Zusammenfassung mit Struktur: Aufbau / Argumentationsstruktur aufschlüsselnd darlegen</li>
+        <li>Zusammenhang von sprachlicher Gestaltung und Inhalt</li>
+        <li>Absicht und Funktion des Textes</li>
+        <li>weitere Analyseaspekte aus der Aufgabenstellung</li>
+      </ul></div>
+    <div><b>Schluss</b>
+      <ul>
+        <li>Ergebnisse der Analyse knapp zusammenfassen</li>
+        <li>abschließende Bewertung: Fazit zu Wirkung und Überzeugungskraft des Textes, ggf. weiterführende Gedanken</li>
+      </ul></div>
+  </div>
+
+  <h4><span class="ab">C ›</span> Sechs Abschnitte</h4>
+  <ol>
+    <li><b>Einleitung</b> mit Verstehensentwurf</li>
+    <li><b>Inhalt und Argumentationsaufbau</b></li>
+    <li><b>Bewertung der Argumentation</b></li>
+    <li><b>Adressaten und Intention</b></li>
+    <li><b>Sprachliche Gestaltung</b> (Sprache und Wirkung)
+      <ul>
+        <li>Sprachebene · Stil · Wortwahl · Satzbau · Satzarten · rhetorische Figuren · Leseransprache</li>
+      </ul></li>
+    <li><b>Schluss</b>
+      <ul>
+        <li>Fazit · Verstehensentwurf · Ausklang · Stellungnahme (nur wenn verlangt)</li>
+      </ul></li>
+  </ol>
+</section>
+
+<div class="kapitel"><small>II</small><h2>Der Aufsatz, Abschnitt für Abschnitt</h2></div>
+
+<section id="einleitung">
+  <h3><span class="nr">1</span>Einleitung mit Verstehensentwurf</h3>
+
+  <h4><span class="ab">1 ›</span> Pflichtangaben</h4>
+  <ul>
+    <li><b>Textsorte</b></li>
+    <li><b>Autor</b></li>
+    <li><b>Titel</b></li>
+    <li><b>Thema</b></li>
+    <li><b>Erscheinungsdatum</b></li>
+    <li><b>Quelle</b> (z. B. Name der Zeitung oder der Internetseite)</li>
+    <li><b>Position und These</b> des Autors</li>
+  </ul>
+
+  <h4><span class="ab">1 ›</span> Umfang</h4>
+  <ul>
+    <li>Kürzester Teil der Analyse: in der Regel zwei bis drei Sätze.</li>
+    <li>Liefert die wichtigsten Informationen, die dem Leser die Einordnung des Textes ermöglichen.</li>
+  </ul>
+
+  <h4><span class="ab">1 ›</span> Verstehensentwurf</h4>
+  <ul>
+    <li>Letzter Satz der Einleitung: die eigene Deutung, wofür der Text eintritt.</li>
+    <li>Wird im Schluss wieder aufgegriffen: bestätigt und präzisiert.</li>
+  </ul>
+
+  <h4><span class="ab">1 ›</span> Satzbausteine</h4>
+  <ul class="sb">
+    <li>„In seinem [Textsorte] ‚[Titel]‘, erschienen am [Datum] in [Quelle], setzt sich [Autor] mit … auseinander.“</li>
+    <li>„Im Mittelpunkt steht die Frage, …“</li>
+    <li>„Der [Textsorte] lässt sich als Plädoyer dafür lesen, …“</li>
+    <li>„Dabei stellt er die These auf, dass … sei.“</li>
+  </ul>
+
+  <h4><span class="ab">1 ›</span> Muster</h4>
+  <div class="muster">
+    <p>In seinem Kommentar „Herzenswärme, gerne für alle“, erschienen am 9. März 2022 in der Süddeutschen Zeitung, setzt sich Detlef Esslinger mit den Reaktionen auf den russischen Angriff auf die Ukraine auseinander. Im Mittelpunkt steht die Frage, wem die Menschen in Deutschland mit Mitgefühl begegnen und wen sie ausgrenzen. Der Kommentar lässt sich als Plädoyer dafür lesen, Hilfsbereitschaft nicht von der Herkunft eines Menschen abhängig zu machen und Menschen nicht allein aufgrund ihrer Nationalität zu verurteilen.</p>
+  </div>
+  <p class="ml">Zweites Muster</p>
+  <div class="muster">
+    <p>In ihrem Artikel „Kopftuchzwang, Kopftuchverbot – beides unterdrückt Frauen“, der am 28. September 2022 auf „zett“, einem Ressort von Zeit online, erschienen ist, thematisiert die Autorin Nour Khelefi das anlässlich der Proteste im Iran debattierte Kopftuchverbot. Dabei stellt sie die These auf, dass dieses Verbot genauso frauenfeindlich sei wie der Kopftuchzwang.</p>
+  </div>
+</section>
+
+<section id="inhalt-aufbau">
+  <h3><span class="nr">2</span>Inhalt und Argumentationsaufbau</h3>
+
+  <h4><span class="ab">2 ›</span> Inhalt</h4>
+  <ul>
+    <li>Text in <b>Sinnabschnitte</b> gliedern.</li>
+    <li><b>Kernaussage</b> in wenigen Sätzen zusammenfassen.</li>
+    <li>Nicht nacherzählen, sondern in eigenen Worten kurz wiedergeben.</li>
+    <li>Grundsatz: <b>So viel wie nötig, aber so wenig wie möglich.</b></li>
+    <li>Die Gliederung in Sinnabschnitte mit den entsprechenden Textstellen belegen: (vgl. Z. 1–10).</li>
+  </ul>
+
+  <h4><span class="ab">2 ›</span> Argumentationsstruktur</h4>
+  <p>Zentrale Fragen:</p>
+  <ul>
+    <li>Wie argumentiert der Autor?</li>
+    <li>Welche Art von Argumenten verwendet er? <a class="q" href="#argumente">→ W1</a></li>
+  </ul>
+
+  <h4><span class="ab">2 ›</span> Strukturmuster</h4>
+  <ul>
+    <li>Ursache – Folge</li>
+    <li>Pro – Contra</li>
+    <li>Positivbeispiel – Negativbeispiel</li>
+    <li>These – Argument – Beispiel</li>
+  </ul>
+
+  <h4><span class="ab">2 ›</span> Art der Argumentation</h4>
+  <ul>
+    <li><b>Stringent</b> oder <b>sprunghaft</b>: Sprunghaft ist sie, wenn der Autor z. B. ständig zwischen Pro- und Contra-Argumenten hin- und herspringt.</li>
+    <li><b>Sachlich, emotional, moralisch, provokativ</b> oder <b>plausibel</b>.</li>
+  </ul>
+
+  <h4><span class="ab">2 ›</span> Satzbausteine</h4>
+  <ul class="sb">
+    <li>„Ausgangspunkt seiner Argumentation ist …“</li>
+    <li>„Die Beispiele, etwa …, machen … anschaulich.“</li>
+    <li>„Von diesen Beispielen leitet [Autor] zu der Frage über, …“</li>
+    <li>„Darauf aufbauend vergleicht er … mit …“</li>
+    <li>„Am Beispiel … zeigt er, dass …“</li>
+    <li>„Als weiteren Grund für … nennt [Autor] …“</li>
+    <li>„Anschließend weitet er seine Kritik aus: …“</li>
+    <li>„Daraus leitet er die Forderung ab, …“</li>
+  </ul>
+
+  <h4><span class="ab">2 ›</span> Muster</h4>
+  <div class="muster">
+    <p><b>Ausgangspunkt seiner Argumentation</b> ist der Gegensatz zwischen der Gewalt des russischen Militärs und der Hilfsbereitschaft, die Menschen aus der Ukraine erfahren. Die Beispiele, etwa das Angebot einer Berlinerin, Geflüchtete in ihrem Gästezimmer aufzunehmen, machen diese Hilfe anschaulich. Von diesen Beispielen leitet Esslinger zu der Frage über, warum die Hilfsbereitschaft gerade in diesem Fall so groß ist (vgl. Z. 1–10).</p>
+    <p><b>Darauf aufbauend</b> vergleicht er die Aufnahme ukrainischer Geflüchteter mit der Aufnahme von Menschen etwa aus Afghanistan, Syrien und dem Jemen. Am Beispiel Fürstenfeldbruck zeigt er, dass Hilfe für die eine Gruppe mit Nachteilen für eine andere einhergehen kann: Um Platz für Menschen aus der Ukraine zu schaffen, werden 584 Asylbewerber auf andere Unterkünfte verteilt. Als weiteren Grund für die Aufnahmebereitschaft nennt Esslinger das Gefühl, mit den Menschen aus der Ukraine durch eine gemeinsame Bedrohung verbunden zu sein (vgl. Z. 11–30).</p>
+    <p><b>Anschließend weitet er seine Kritik aus:</b> An Berichten über Anfeindungen gegen Menschen aus Russland zeigt er, dass auch sie wegen ihrer Herkunft ausgegrenzt werden. Daraus leitet er die Forderung ab, Putins Krieg nicht den Menschen aus Russland insgesamt anzulasten und Sanktionen nicht pauschal anzulegen (vgl. Z. 31–41).</p>
+  </div>
+</section>
+
+<section id="bewertung">
+  <h3><span class="nr">3</span>Bewertung der Argumentation</h3>
+
+  <h4><span class="ab">3 ›</span> Inhalt des Abschnitts</h4>
+  <ul>
+    <li>Argumentation des Textes <b>kritisch prüfen</b>.</li>
+    <li>Zeigen, was ein Argument oder Beispiel <b>nachvollziehbar</b> macht.</li>
+    <li>Zeigen, was es <b>nicht belegt</b>: Einzelfälle sagen nichts über die Häufigkeit. <a class="q" href="#argumente">→ W1</a></li>
+    <li>Eigene Urteile <b>begründen</b>.</li>
+    <li>Wie überzeugend ein Argument ist, hängt von den Ausführungen des Autors ab.</li>
+  </ul>
+
+  <h4><span class="ab">3 ›</span> Satzbausteine</h4>
+  <ul class="sb">
+    <li>„Besonders greifbar wird diese Kritik am Beispiel …“</li>
+    <li>„[Autor] räumt ein, dass … könne, stellt diesen aber … gegenüber.“</li>
+    <li>„Das macht seinen Einwand nachvollziehbar: …“</li>
+    <li>„Der Fall zeigt jedoch nicht, …“</li>
+    <li>„Auch das Beispiel … veranschaulicht …, ohne zu zeigen, wie oft so etwas vorkommt.“</li>
+  </ul>
+
+  <h4><span class="ab">3 ›</span> Muster</h4>
+  <div class="muster">
+    <p><b>Besonders greifbar wird diese Kritik</b> am Beispiel Fürstenfeldbruck. Esslinger räumt ein, dass es organisatorische Gründe für die Verlegung geben könne, stellt diesen aber die Folgen für Menschen gegenüber, die sich vor Ort ein soziales Umfeld aufgebaut haben (vgl. Z. 17–23). Das macht seinen Einwand nachvollziehbar: Auch eine organisatorisch begründete Entscheidung kann die Betroffenen hart treffen. Der Fall zeigt jedoch nicht, welche Motive die Verantwortlichen tatsächlich hatten oder wie verbreitet eine ungleiche Behandlung insgesamt war. Auch das Beispiel der gemobbten Schülerin (vgl. Z. 33–35) veranschaulicht pauschale Schuldzuweisungen, ohne zu zeigen, wie oft so etwas vorkommt.</p>
+  </div>
+</section>
+
+<section id="intention">
+  <h3><span class="nr">4</span>Adressaten und Intention</h3>
+
+  <h4><span class="ab">4 ›</span> Definition</h4>
+  <div class="def">
+    <p>Die <b>Intention</b> ist die Aussageabsicht des Autors: das, was er mit seinem Text bezwecken möchte.</p>
+  </div>
+  <ul>
+    <li>Sie ergibt sich aus der Argumentationsstruktur und der Wirkung der stilistischen Mittel.</li>
+    <li>Vergleichbar mit dem Thema eines literarischen Textes: Beides erschließt man nach und nach vom Innersten des Textes nach außen.</li>
+  </ul>
+
+  <h4><span class="ab">4 ›</span> Leitfragen</h4>
+  <ul>
+    <li>Was möchte der Verfasser mit dem Text erreichen? Was ist das Ziel?</li>
+    <li>Erreicht er dieses Ziel? Warum, warum nicht?</li>
+    <li>Welche Lesenden werden mit dem Text angesprochen und warum?</li>
+    <li>Welche Funktion hat der Text: informieren, überzeugen oder einen Sachverhalt klären?</li>
+  </ul>
+
+  <h4><span class="ab">4 ›</span> Satzbausteine</h4>
+  <ul class="sb">
+    <li>„Mit diesen Beispielen richtet sich [Autor] an die Leserinnen und Leser der [Zeitung] und damit an eine breitere Öffentlichkeit, die …“</li>
+    <li>„Er will … nicht … Vielmehr regt er sein Publikum dazu an, …“</li>
+    <li>„Mit seiner Forderung nach … trägt er … in die politische Debatte.“</li>
+  </ul>
+
+  <h4><span class="ab">4 ›</span> Muster</h4>
+  <div class="muster">
+    <p><b>Mit diesen Beispielen</b> richtet sich Esslinger an die Leserinnen und Leser der Süddeutschen Zeitung und damit an eine breitere Öffentlichkeit, die die Debatte um Flucht und Sanktionen verfolgt. Er will die Hilfe für ukrainische Geflüchtete nicht schlechtreden. Vielmehr regt er sein Publikum dazu an, die Maßstäbe zu prüfen, nach denen es Hilfsbedürftige wahrnimmt und anderen Menschen Verantwortung zuschreibt. Mit seiner Forderung nach begrenzten Sanktionen trägt er diese Unterscheidung auch in die politische Debatte (vgl. Z. 36–41).</p>
+  </div>
+</section>
+
+<section id="sprache">
+  <h3><span class="nr">5</span>Sprachliche Gestaltung (Sprache und Wirkung)</h3>
+
+  <h4><span class="ab">5 ›</span> Dreischritt</h4>
+  <ol>
+    <li>Mittel <b>benennen</b></li>
+    <li>wörtlich mit Zeile <b>belegen</b></li>
+    <li><b>Wirkung</b> auf Argumentation und Absicht erklären</li>
+  </ol>
+  <p class="ml">Übergang</p>
+  <div class="muster"><p><b>Diese Absicht unterstützt die sprachliche Gestaltung.</b></p></div>
+
+  <h4><span class="ab">5 ›</span> 1. Sprachebene</h4>
+  <ul>
+    <li>Standardsprache, Fachsprache, Umgangssprache oder Jugendsprache.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Die Sprachebene ist überwiegend standardsprachlich. Die alltagsnahe Wendung „schief angeschaut“ (Z. 32) macht für das breite Zeitungspublikum greifbar, wie Ausgrenzung im Alltag beginnt.</p></div>
+
+  <h4><span class="ab">5 ›</span> 2. Stil</h4>
+  <ul>
+    <li><b>Salopp:</b> beschreibt, wie locker etwas klingt.</li>
+    <li><b>Verbal / nominal:</b> beschreibt, ob die Handlung vor allem im Verb oder im Nomen steckt.</li>
+    <li>Ein nominales Beispiel macht den ganzen Text nicht zum Nominalstil.</li>
+    <li>Erklärende oder zugespitzte Passagen.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Im Stil wechselt Esslinger zwischen erklärenden und zugespitzten Passagen. Die Wendung „der erste um die Ecke“ (Z. 9) klingt salopp und lässt den erwarteten Einwand wie einen spontanen Zwischenruf wirken. „Menschen kalkulieren, wen sie aufnehmen und wen nicht“ (Z. 12) ist verbal formuliert: Die Verben machen die Auswahl als bewusstes Handeln sichtbar. In „Die grandiose Aufnahmebereitschaft“ (Z. 24) ist die Handlung dagegen nominal verdichtet: Die Hilfe tritt in den Vordergrund; wer hilft, bleibt offen.</p></div>
+
+  <h4><span class="ab">5 ›</span> 3. Wortwahl</h4>
+  <ul>
+    <li>Wertende Wörter: Lob oder Kritik.</li>
+    <li>Häufig verwendete Wortarten wie Adjektive.</li>
+    <li>Wortfamilien.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>In der Wortwahl stehen „grandiose“ (Z. 24) und „Teilnahmslosigkeit“ (Z. 22) für entgegengesetzte Wertungen. Esslinger lobt damit die Hilfe, kritisiert aber die Gleichgültigkeit gegenüber anderen Geflüchteten.</p></div>
+
+  <h4><span class="ab">5 ›</span> 4. Satzbau</h4>
+  <ul>
+    <li><b>Hypotaktisch:</b> Haupt- und Nebensatz.</li>
+    <li><b>Parataktisch:</b> mehrere Hauptsätze.</li>
+    <li>Länge der Sätze.</li>
+    <li><b>Ellipsen:</b> verkürzte Sätze; rücken etwas in den Vordergrund.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Auch der Satzbau spitzt zu: Die Ellipsen „Muslime.“ und „Aus einem sich dahinziehenden Krieg.“ (Z. 14–15) lassen Merkmale wie Schlagworte hervortreten. So wird sichtbar, nach welchen Kriterien Menschen laut Esslinger Geflüchtete einordnen.</p></div>
+
+  <h4><span class="ab">5 ›</span> 5. Satzarten</h4>
+  <ul>
+    <li>Aussagesatz, Fragesatz, Ausrufesatz, Aufforderungssatz.</li>
+    <li>Eine Frage kann den Gedankengang gliedern: Sie leitet zum nächsten Schritt über.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Bei den Satzarten fällt die Frage „Woher rührt die Herzenswärme?“ (Z. 8) auf: Sie leitet vom Beispiel zur Suche nach Gründen über.</p></div>
+
+  <h4><span class="ab">5 ›</span> 6. Rhetorische Figuren</h4>
+  <ul>
+    <li>Stilistische Mittel benennen und ihre Wirkung erklären. <a class="q" href="#stilmittel">→ W2</a></li>
+    <li>Eine Metapher macht aus etwas Abstraktem ein Bild.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Als rhetorische Figur verschärft die Metapher „brandmarkt“ (Z. 40) die Kritik: Menschen werden wegen ihrer Zugehörigkeit abgestempelt, statt nach ihrer Verantwortung beurteilt zu werden.</p></div>
+
+  <h4><span class="ab">5 ›</span> 7. Leseransprache</h4>
+  <ul>
+    <li><b>Direkt:</b> Anrede, „wir“, Aufforderung.</li>
+    <li><b>Indirekt:</b> z. B. rhetorische Frage; bindet das Publikum ein, indem sie Zustimmung nahelegt.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p>Die Leseransprache ist indirekt: „Wer könnte sich diesem Impuls entziehen?“ (Z. 29–30) erwartet Zustimmung zur Hilfe für Vertriebene. Beim anschließenden Wechsel zu den Anfeindungen gegen Menschen aus Russland (vgl. Z. 31–35) soll das Publikum prüfen, wem es Mitgefühl entgegenbringt.</p></div>
+</section>
+
+<section id="schluss">
+  <h3><span class="nr">6</span>Schluss</h3>
+
+  <h4><span class="ab">6 ›</span> Inhalt des Abschnitts</h4>
+  <ul>
+    <li>Rundet die Analyse ab und zieht ein Fazit unter die Analyseergebnisse.</li>
+    <li>Nicht alles wiederholen, sondern die Ergebnisse <b>knapp zusammenfassen</b>.</li>
+    <li><b>Abschließende Bewertung:</b> Erfüllt der Text seine Funktion? Wie positioniert sich der Autor zum Thema? Wie überzeugend argumentiert er?</li>
+    <li>Eventuell: Bedeutung oder Stellung des Textes in der gesellschaftlichen Debatte herausstellen oder künftige Entwicklungen aufzeigen.</li>
+  </ul>
+
+  <h4><span class="ab">6 ›</span> 1. Fazit</h4>
+  <ul>
+    <li>Absicht des Autors nennen.</li>
+    <li>Im nächsten Satz zeigen, wie der Aufbau diese Absicht unterstützt.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p><b>Zusammenfassend will Esslinger</b> seine Leser dafür gewinnen, Hilfe und Schuldzuweisungen nicht an die Herkunft zu knüpfen. Dazu führt er von konkreten Hilfsbeispielen über den Vergleich der Aufnahme verschiedener Geflüchteter zur Kritik an pauschalen Vorwürfen gegen Menschen aus Russland.</p></div>
+
+  <h4><span class="ab">6 ›</span> 2. Verstehensentwurf</h4>
+  <ul>
+    <li>Den Verstehensentwurf aus der Einleitung aufgreifen: bestätigen und präzisieren.</li>
+  </ul>
+  <p class="ml">Muster</p>
+  <div class="muster"><p><b>Der Verstehensentwurf bestätigt sich</b> und lässt sich präzisieren: Esslinger stellt die Hilfe für ukrainische Geflüchtete nicht infrage, sondern prüft, wo Solidarität aufhört und Ausgrenzung beginnt.</p></div>
+
+  <h4><span class="ab">6 ›</span> 3. Ausklang</h4>
+  <ul>
+    <li>Drei Varianten: abschließende Bewertung des Textes, offene Frage oder Ausblick.</li>
+  </ul>
+  <p class="ml">Muster · Bewertung</p>
+  <div class="muster"><p>Der Kommentar überzeugt besonders darin, diese Spannung anhand konkreter Fälle sichtbar zu machen; deren Häufigkeit kann er damit allerdings nicht belegen.</p></div>
+
+  <h4><span class="ab">6 ›</span> 4. Stellungnahme</h4>
+  <ul>
+    <li>Eigene Meinung zum Thema nur, wenn die Aufgabenstellung dazu auffordert.</li>
+  </ul>
+</section>
+
+<div class="kapitel"><small>III</small><h2>Werkzeug</h2></div>
+
+<section id="argumente">
+  <h3><span class="nr">W1</span>Argumente und Argumenttypen</h3>
+
+  <h4><span class="ab">W1 ›</span> Aufbau eines Arguments</h4>
+  <div class="paare">
+    <div><b>Behauptung</b>Werturteil, Empfehlung oder Forderung als Antwort auf die Themafrage</div>
+    <div><b>Begründung</b>durch Fakten, anerkannte Werte, Aussagen von Autoritäten / Experten, Analogien, indirekte Aussagen</div>
+    <div><b>Beispiel / Beleg</b></div>
+  </div>
+
+  <h4><span class="ab">W1 ›</span> Fünf Argumenttypen</h4>
+  <div class="paare">
+    <div><b>Faktenargument</b>Überprüfbare Tatsachen, zum Beispiel wissenschaftliche Erkenntnisse oder Untersuchungen (Statistiken, Daten).
+      <span class="w">Nicht stichhaltig, wenn es sich um Einzelfälle handelt.</span></div>
+    <div><b>Wertargument</b>Beruht auf allgemein akzeptierten Wertmaßstäben oder Normen.
+      <span class="w">Nicht stichhaltig, wenn die Wertmaßstäbe nur von einzelnen Gruppen vertreten werden.</span></div>
+    <div><b>Autoritätsargument</b>Beruht auf Aussagen von anerkannten Autoritäten bzw. Experten zum Thema.
+      <span class="w">Nicht zwingend stichhaltig, weil oft andere Autoritäten mit Gegenpositionen angeführt werden können.</span></div>
+    <div><b>Analogisierendes Argument</b>Beruht auf dem Vergleich eines Sachverhalts mit einem ähnlichen.
+      <span class="bsp">Aufklärung statt Verboten – das bewährt sich auch in anderen Bereichen wie z. B. beim Thema „Rauchen“. Dementsprechend sollte man auch über das richtige Verhalten im Internet diskutieren.</span>
+      <span class="w">Nicht stichhaltig, wenn der Vergleich nicht überzeugt.</span></div>
+    <div><b>Plausibilitätsargument</b>Begründung, die eine Aussage als verbindlich oder allgemeingültig voraussetzt.
+      <span class="bsp">Niemand nutzt mehr ein Lexikon; alle informieren sich doch über das Internet.</span>
+      <span class="w">Nicht stichhaltig, wenn es scheinbar Selbstverständliches unkritisch vorgibt.</span>
+      Nach Plausibilitätsargumenten sollten die Geltungsansprüche erklärt werden.</div>
+  </div>
+
+  <h4><span class="ab">W1 ›</span> Scheinargumente</h4>
+  <ul>
+    <li>Alle fünf Argumenttypen sind geeignet, eine Aussage zu belegen und zu stützen; sie gelten als „seriöse“ Argumente.</li>
+    <li><b>Scheinargumente</b> sollen eine Behauptung ohne wirkliche Begründung durchsetzen. Sie kommen vor allem in politischen Diskussionen zum Einsatz.</li>
+    <li>Die Bezeichnungen stammen aus der Antike:
+      <ul>
+        <li><b>argumentum ad baculum</b> – Argument mit dem Stock</li>
+        <li><b>argumentum ad misericordiam</b> – Appell an das Mitleid</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="stilmittel">
+  <h3><span class="nr">W2</span>Stilmittel und Wirkung</h3>
+
+  <h4><span class="ab">W2 ›</span> Bilder</h4>
+  <div class="paare">
+    <div><b>Metapher</b>bildhafter Ausdruck in übertragener Bedeutung, ohne „wie“
+      <span class="bsp">„brandmarkt“</span>
+      <span class="w">veranschaulicht, wertet, verschärft</span></div>
+    <div><b>Vergleich</b>Verknüpfung zweier Bereiche mit „wie“ oder „als“
+      <span class="bsp">„stark wie ein Löwe“</span>
+      <span class="w">veranschaulicht</span></div>
+    <div><b>Personifikation</b>Unbelebtes handelt wie ein Mensch
+      <span class="bsp">„Die Angst regiert.“</span>
+      <span class="w">macht lebendig und anschaulich</span></div>
+    <div><b>Euphemismus</b>Beschönigung
+      <span class="bsp">„Preisanpassung“ statt Preiserhöhung</span>
+      <span class="w">verharmlost, verschleiert</span></div>
+    <div><b>Hyperbel</b>starke Übertreibung
+      <span class="bsp">„Das habe ich tausendmal gesagt.“</span>
+      <span class="w">betont, dramatisiert</span></div>
+    <div><b>Ironie</b>gemeint ist das Gegenteil des Gesagten
+      <span class="bsp">„Das hat ja hervorragend funktioniert.“</span>
+      <span class="w">kritisiert, macht lächerlich</span></div>
+  </div>
+
+  <h4><span class="ab">W2 ›</span> Satzfiguren</h4>
+  <div class="paare">
+    <div><b>Rhetorische Frage</b>Frage, auf die keine Antwort erwartet wird
+      <span class="bsp">„Wer könnte sich diesem Impuls entziehen?“</span>
+      <span class="w">bindet den Leser ein, legt Zustimmung nahe</span></div>
+    <div><b>Ellipse</b>verkürzter, unvollständiger Satz
+      <span class="bsp">„Muslime.“</span>
+      <span class="w">hebt hervor, wirkt wie ein Schlagwort</span></div>
+    <div><b>Parallelismus</b>gleicher Satzbau in aufeinanderfolgenden Sätzen
+      <span class="bsp">„Heiß ist die Liebe, kalt ist der Schnee.“</span>
+      <span class="w">ordnet, betont</span></div>
+    <div><b>Antithese</b>Gegenüberstellung von Gegensätzen
+      <span class="bsp">„Friede den Hütten! Krieg den Palästen!“</span>
+      <span class="w">verdeutlicht den Kontrast</span></div>
+    <div><b>Inversion</b>Umstellung der üblichen Satzstellung
+      <span class="bsp">„Groß ist die Freude.“</span>
+      <span class="w">hebt das Vorangestellte hervor</span></div>
+    <div><b>Aufzählung (Akkumulation)</b>Reihung mehrerer Begriffe
+      <span class="bsp">„Bücher, Hefte, Stifte und Zettel“</span>
+      <span class="w">zeigt Fülle, verstärkt</span></div>
+    <div><b>Klimax</b>stufenweise Steigerung
+      <span class="bsp">„Er kam, sah und siegte.“</span>
+      <span class="w">erhöht die Dringlichkeit</span></div>
+  </div>
+
+  <h4><span class="ab">W2 ›</span> Wiederholungsfiguren</h4>
+  <div class="paare">
+    <div><b>Anapher</b>gleicher Anfang aufeinanderfolgender Sätze oder Satzteile
+      <span class="bsp">„Wir fordern Freiheit. Wir fordern Gerechtigkeit.“</span>
+      <span class="w">verstärkt, prägt ein</span></div>
+    <div><b>Wiederholung</b>dasselbe Wort mehrfach
+      <span class="w">betont, prägt ein</span></div>
+    <div><b>Alliteration</b>gleiche Anfangslaute
+      <span class="bsp">„Mann und Maus“</span>
+      <span class="w">prägt ein</span></div>
+  </div>
+</section>
+
+<section id="zitieren">
+  <h3><span class="nr">W3</span>Zitieren und Verknüpfen</h3>
+
+  <h4><span class="ab">W3 ›</span> Zitieren</h4>
+  <ul>
+    <li><b>Wörtliches Zitat:</b> in Anführungszeichen, unverändert, mit Zeilenangabe – „schief angeschaut“ (Z. 32).</li>
+    <li><b>Sinngemäße Wiedergabe:</b> ohne Anführungszeichen, mit „vgl.“ – (vgl. Z. 17–23).</li>
+    <li><b>Mehrere Zeilen:</b> (Z. 14–15).</li>
+    <li><b>Auslassung:</b> […]</li>
+    <li><b>Eigene Änderung oder Ergänzung:</b> in eckigen Klammern.</li>
+    <li><b>Zitat im Zitat:</b> einfache Anführungszeichen.</li>
+    <li>Zitate in den eigenen Satz einbauen.</li>
+  </ul>
+
+  <h4><span class="ab">W3 ›</span> Wiedergabe des Textes</h4>
+  <ul>
+    <li>Zeitform: <b>Präsens</b>.</li>
+    <li>In <b>eigenen Worten</b>, sachlich.</li>
+    <li>Aussagen des Autors in indirekter Rede im <b>Konjunktiv</b>: „… dass dieses Verbot genauso frauenfeindlich <b>sei</b> …“, „… dass es organisatorische Gründe geben <b>könne</b> …“.</li>
+  </ul>
+
+  <h4><span class="ab">W3 ›</span> Verben für die Wiedergabe</h4>
+  <ul>
+    <li><b>Thema:</b> thematisiert, setzt sich auseinander mit, greift auf</li>
+    <li><b>These:</b> stellt die These auf, behauptet, vertritt die Position</li>
+    <li><b>Begründung:</b> begründet, belegt, veranschaulicht, zeigt am Beispiel</li>
+    <li><b>Gedankengang:</b> leitet über zu, vergleicht, stellt gegenüber, räumt ein, weitet aus</li>
+    <li><b>Schluss:</b> folgert, leitet ab, fordert, plädiert für, appelliert an</li>
+    <li><b>Wertung:</b> kritisiert, lobt, betont, hebt hervor</li>
+  </ul>
+
+  <h4><span class="ab">W3 ›</span> Sprachliche Verknüpfungen</h4>
+  <div class="paare">
+    <div><b>Reihenfolge</b>Ausgangspunkt ist · zunächst · darauf aufbauend · anschließend · schließlich</div>
+    <div><b>Begründung</b>denn · weil · da</div>
+    <div><b>Folge</b>daher · deshalb · folglich · somit · daraus leitet er ab</div>
+    <div><b>Gegensatz</b>jedoch · allerdings · dagegen · vielmehr · zwar … aber</div>
+    <div><b>Ergänzung</b>auch · zudem · darüber hinaus · als weiteren Grund</div>
+    <div><b>Beispiel</b>etwa · zum Beispiel · am Beispiel … zeigt er</div>
+    <div><b>Fazit</b>zusammenfassend · insgesamt</div>
+  </div>
+
+  <h4><span class="ab">W3 ›</span> Übergänge zwischen den Abschnitten</h4>
+  <p>Der erste Satz eines Abschnitts greift den vorherigen Gedanken auf, statt nur „außerdem“ zu sagen:</p>
+  <ul class="sb">
+    <li>2 → 3: „Besonders greifbar wird diese Kritik …“</li>
+    <li>3 → 4: „Mit diesen Beispielen richtet sich …“</li>
+    <li>4 → 5: „Diese Absicht unterstützt die sprachliche Gestaltung.“</li>
+    <li>5 → 6: „Zusammenfassend will …“</li>
+  </ul>
+</section>
+
+</div>
+<script>
+  // Kopfleiste zeigt Abschnitt und Unterthema, z. B. „5 › 4. Satzbau“
+  const wo = document.getElementById("wo");
+  const bar = document.querySelector(".bar");
+  const abschnitte = [...document.querySelectorAll("section")];
+  const ohneNr = el => [...el.childNodes].filter(n => !(n.classList && (n.classList.contains("nr") || n.classList.contains("ab")))).map(n => n.textContent).join("").trim();
+  function aktualisiere() {
+    const y = window.scrollY + bar.offsetHeight + Math.min(60, window.innerHeight * 0.25);
+    let aktiv = null;
+    for (const s of abschnitte) if (s.querySelector("h3").getBoundingClientRect().top + window.scrollY <= y) aktiv = s;
+    if (!aktiv) { wo.textContent = ""; return; }
+    const h = aktiv.querySelector("h3");
+    const nr = h.querySelector(".nr").textContent;
+    let unter = null;
+    for (const h4 of aktiv.querySelectorAll("h4")) if (h4.getBoundingClientRect().top + window.scrollY <= y) unter = h4;
+    wo.textContent = "";
+    const em = document.createElement("em");
+    em.textContent = nr;
+    wo.append(em, unter ? ohneNr(unter) : ohneNr(h));
+  }
+  window.addEventListener("scroll", aktualisiere, { passive: true });
+  aktualisiere();
+</script>
+</body>
+</html>
