@@ -33,7 +33,7 @@
   }
   .shell { max-width: 640px; margin: 0 auto; padding: 0 22px 96px; }
   b, strong { color: var(--ink); font-weight: 600; }
-  h1, h2, h3, h4, .sz, .muster p { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+  h1, h3, .sz, .muster p { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
 
   /* Kopfleiste mit Fortschritt */
   .bar {
@@ -44,7 +44,7 @@
   }
   .bar::before, .bar::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; }
   .bar::before { right: 0; background: var(--linie); }
-  .bar::after { width: var(--p, 4%); background: var(--accent); transition: width .25s ease-out; }
+  .bar::after { width: var(--p, 0%); background: var(--accent); transition: width .25s ease-out; }
   .bar .wo { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.85rem; color: var(--muted); }
   .bar .wo em { font-style: normal; color: var(--accent); font-weight: 600; margin-right: 7px; font-variant-numeric: tabular-nums; }
   .bar a {
@@ -71,18 +71,15 @@
   .kacheln a:active { background: var(--flaeche2); }
   .kacheln a span { color: var(--accent); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 
-  /* Phasen */
-  .phase { margin: 88px 0 0; }
-  .phase small { display: block; color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .phase h2 { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.12; color: var(--ink); }
-  .phase p { margin: 8px 0 0; color: var(--muted); }
-
   /* Schritte */
   section { scroll-margin-top: 54px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--linie); }
   section > h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.18; color: var(--ink); }
   section > h3 .nr { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .ziel { margin: 0 0 6px; font-size: 1.05rem; color: var(--ink); }
-  h4 { scroll-margin-top: 58px; margin: 30px 0 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  header .lead .blau { color: var(--accent); border-bottom: 1px dotted currentColor; }
+  .hinweis { color: var(--muted); font-size: 0.92em; }
+  .kacheln a.breit { grid-column: 1 / -1; }
+  .teil { margin: 72px 0 -20px; font-size: 0.8rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
   p { margin: 0 0 12px; }
   ul, ol { margin: 0 0 12px; padding-left: 1.15em; }
   ol { padding-left: 1.4em; }
@@ -90,17 +87,6 @@
   li::marker { color: var(--muted); }
   ol > li::marker { color: var(--accent); font-weight: 600; }
   a.q { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; }
-
-  /* Fragen an den Text */
-  ul.frag { list-style: none; padding-left: 0; }
-  ul.frag li { position: relative; padding-left: 1.5em; }
-  ul.frag li::before { content: "?"; position: absolute; left: 0; top: 0; width: 1.05em; text-align: center; font-family: var(--serif); font-weight: 700; color: var(--accent); }
-
-  /* Vermeiden */
-  ul.nicht { list-style: none; padding-left: 0; color: var(--text); }
-  ul.nicht li { position: relative; padding-left: 1.5em; }
-  ul.nicht li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 1.05em; text-align: center; color: var(--nicht); font-size: 0.85em; line-height: 1.85; }
-  h4.n { color: var(--nicht); }
 
   /* Satzbausteine */
   .sz { margin: 0 0 12px; font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; color: var(--ink); }
@@ -120,17 +106,9 @@
   .finder span { display: block; }
   .finder b { display: block; margin-top: 2px; color: var(--accent); font-weight: 700; }
   .finder b::before { content: "→ "; color: var(--muted); font-weight: 400; }
-  .finder .w { color: var(--muted); font-size: 0.92em; }
   .finder .f { margin-top: 5px; font-family: var(--serif); color: var(--ink); }
   .finder .f i, .fest i { font-style: normal; color: var(--accent); border-bottom: 1px dotted currentColor; }
   .sz .k u { text-decoration: none; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--flaeche2); color: var(--accent); font-size: 0.72rem; white-space: nowrap; }
-
-  /* Dreischritt */
-  .drei { margin: 0 0 14px; }
-  .drei div { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linie); align-items: baseline; }
-  .drei div:last-child { border-bottom: 1px solid var(--linie); }
-  .drei span:first-child { color: var(--accent); font-size: 0.85rem; font-weight: 700; }
-  .drei span:last-child { font-family: var(--serif); color: var(--ink); }
 
   /* Beispiel zum Aufklappen */
   details { margin: 18px 0 12px; }
@@ -147,23 +125,6 @@
   .muster p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.52; color: var(--ink); margin-bottom: 10px; }
   .muster p b { font-weight: 700; color: var(--accent); }
   .ml { margin: 4px 0 4px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-
-  /* Weiter zum nächsten Schritt */
-  a.weiter {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin: 26px 0 0; min-height: 52px; padding: 8px 16px; border-radius: 14px;
-    background: var(--accent); color: var(--accent-dunkel); text-decoration: none; font-weight: 700; line-height: 1.2;
-  }
-  a.weiter::after { content: "→"; font-size: 1.2rem; }
-  a.weiter small { display: block; font-size: 0.75rem; font-weight: 600; opacity: .7; }
-
-  /* Abhaken */
-  ul.check { list-style: none; padding-left: 0; }
-  ul.check li { margin: 0; padding: 0; border-top: 1px solid var(--linie); }
-  ul.check li:last-child { border-bottom: 1px solid var(--linie); }
-  ul.check label { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; cursor: pointer; }
-  ul.check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
-  ul.check input:checked + span { color: var(--muted); text-decoration: line-through; }
 
   /* Apple Watch */
   @media (max-width: 230px) {
@@ -182,150 +143,71 @@
     .kacheln { gap: 5px; }
     .kacheln a { min-height: 52px; padding: 7px 8px; font-size: 0.85rem; border-radius: 11px; }
     .kacheln a span { font-size: 0.78rem; }
-    .phase { margin-top: 34px; padding: 10px 8px; border-radius: 12px; background: #17222e; }
-    .phase small { font-size: 0.78rem; }
-    .phase h2 { margin-top: 1px; font-size: 1.15rem; }
-    .phase p { margin-top: 3px; font-size: 0.85rem; }
     section { scroll-margin-top: 50px; margin-top: 20px; padding-top: 0; border-top: 0; }
     section > h3 { margin: 0 0 8px; padding: 8px; border-radius: 10px; background: var(--flaeche); font-size: 1.08rem; }
     section > h3 .nr { font-size: 0.78rem; margin-bottom: 2px; }
     .ziel { font-size: 0.95rem; }
-    h4 { scroll-margin-top: 52px; margin: 16px 0 5px; font-size: 0.78rem; }
     p { margin-bottom: 7px; }
     ul, ol { margin-bottom: 7px; }
     ol { padding-left: 1.3em; }
     li { margin-bottom: 4px; }
-    ul.frag li, ul.nicht li { padding-left: 1.25em; }
     .sz { font-size: 0.95rem; line-height: 1.36; margin-bottom: 8px; }
     .paare > div { margin-bottom: 8px; }
     .finder > div { padding: 7px 0; }
-    .drei div { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
-    .drei span:first-child { font-size: 0.78rem; }
     details { margin: 12px 0 8px; }
+    .teil { margin: 30px 0 -8px; font-size: 0.78rem; }
     summary { min-height: 44px; padding: 0 10px; font-size: 0.9rem; }
     details .innen { padding: 8px 8px 2px; }
     .muster p { font-size: 0.93rem; line-height: 1.36; margin-bottom: 6px; }
-    a.weiter { margin-top: 16px; min-height: 48px; padding: 6px 10px; border-radius: 12px; font-size: 0.92rem; }
-    ul.check label { gap: 8px; padding: 8px 0; }
-    ul.check input { width: 20px; height: 20px; margin-top: 0; }
   }
 </style>
 </head>
 <body>
 <div class="shell">
-<div class="bar" id="bar"><span class="wo" id="wo"></span><a href="#inhalt">Schritte</a></div>
+<div class="bar" id="bar"><span class="wo" id="wo"></span><a href="#inhalt">Übersicht</a></div>
 
 <header>
-  <p class="fach">Deutsch · Leitfaden</p>
+  <p class="fach">Deutsch · Sachtextanalyse</p>
   <h1>Sachtext&shy;analyse schreiben</h1>
-  <p class="lead">Von der Aufgabe bis zum letzten Satz, in 13 Schritten. Ohne Vorwissen.</p>
+  <p class="lead">Sechs Abschnitte. Sätze abschreiben, <span class="blau">Blaues</span> durch deinen Text ersetzen.</p>
 </header>
 
 <nav id="inhalt">
-  <div class="toc-kap">Start</div>
+  <div class="toc-kap">Vorher</div>
   <div class="kacheln">
-    <a href="#start"><span>0</span>Worum geht’s?</a>
+    <a class="breit" href="#vorher"><span>0</span>Notizen machen</a>
   </div>
-  <div class="toc-kap">Vorbereiten</div>
+  <div class="toc-kap">Aufsatz</div>
   <div class="kacheln">
-    <a href="#s1"><span>1</span>Aufgabe lesen</a>
-    <a href="#s2"><span>2</span>Eckdaten</a>
-    <a href="#s3"><span>3</span>Text gliedern</a>
-    <a href="#s4"><span>4</span>Argumente</a>
-    <a href="#s5"><span>5</span>Sprache finden</a>
-    <a href="#s6"><span>6</span>Absicht &amp; Plan</a>
-  </div>
-  <div class="toc-kap">Schreiben</div>
-  <div class="kacheln">
-    <a href="#regeln"><span>R</span>Regeln</a>
-    <a href="#s7"><span>7</span>Einleitung</a>
-    <a href="#s8"><span>8</span>Inhalt &amp; Aufbau</a>
-    <a href="#s9"><span>9</span>Bewertung</a>
-    <a href="#s10"><span>10</span>Leser &amp; Absicht</a>
-    <a href="#s11"><span>11</span>Sprache</a>
-    <a href="#s12"><span>12</span>Schluss</a>
-  </div>
-  <div class="toc-kap">Prüfen</div>
-  <div class="kacheln">
-    <a href="#s13"><span>13</span>Kontrolle</a>
+    <a href="#a1"><span>1</span>Einleitung</a>
+    <a href="#a2"><span>2</span>Inhalt &amp; Aufbau</a>
+    <a href="#a3"><span>3</span>Bewertung</a>
+    <a href="#a4"><span>4</span>Leser &amp; Absicht</a>
+    <a href="#a5"><span>5</span>Sprache</a>
+    <a href="#a6"><span>6</span>Schluss</a>
   </div>
   <div class="toc-kap">Nachschlagen</div>
   <div class="kacheln">
-    <a href="#finder-stil"><span>→</span>Stilmittel-Finder</a>
-    <a href="#finder-arg"><span>→</span>Argument-Finder</a>
+    <a href="#stil"><span>→</span>Stilmittel</a>
+    <a href="#arg"><span>→</span>Argumente</a>
+    <a href="#regeln"><span>→</span>Regeln</a>
     <a href="#zitieren"><span>→</span>Zitieren</a>
-    <a href="#verknuepfen"><span>→</span>Verbin&shy;dungs&shy;wörter</a>
+    <a href="#woerter"><span>→</span>Wörter</a>
+    <a href="#kontrolle"><span>→</span>Kontrolle</a>
   </div>
 </nav>
 
-<section id="start" data-k="Start">
-  <h3><span class="nr">START</span>Worum geht’s?</h3>
-  <p class="ziel">Du bekommst einen Sachtext mit Zeilennummern, meist einen Kommentar aus einer Zeitung. Deine Analyse beantwortet vier Fragen.</p>
+<section id="vorher" data-k="Vorher">
+  <h3><span class="nr">VOR DEM SCHREIBEN</span>Notizen machen</h3>
+  <p class="ziel">Sechs Dinge aus dem Text holen. Damit füllst du später die Lücken.</p>
   <ol>
-    <li><b>Was sagt der Text?</b> Inhalt</li>
-    <li><b>Wie ist er aufgebaut?</b> Argumentation</li>
-    <li><b>Wie ist er geschrieben?</b> Sprache</li>
-    <li><b>Was will der Autor erreichen, und bei wem?</b> Absicht und Leser</li>
+    <li><b>Aufgabe:</b> Verben und genannte Punkte unterstreichen. Ist eine Stellungnahme verlangt?</li>
+    <li><b>Eckdaten:</b> Textsorte, Autor, Titel, Datum, Quelle, Thema.</li>
+    <li><b>Abschnitte:</b> Text in drei bis fünf Teile trennen. An den Rand: Zeilen und ein Stichwort.</li>
+    <li><b>Argumente:</b> Die zwei wichtigsten Beispiele markieren. Je eine Stärke und eine Schwäche.</li>
+    <li><b>Sprache:</b> Zu jedem der sieben Punkte aus Abschnitt 5 eine Stelle mit Zeile.</li>
+    <li><b>Absicht:</b> In einem Satz: Was will der Autor, und von wem?</li>
   </ol>
-
-  <h4>Drei Grundsätze</h4>
-  <ul>
-    <li>Du untersuchst den <b>Text</b>, nicht das Thema. Deine eigene Meinung kommt nur vor, wenn die Aufgabe sie verlangt.</li>
-    <li>Jede Aussage über den Text bekommt eine <b>Zeilenangabe</b>.</li>
-    <li>Sag nie nur, <b>was</b> dasteht. Erklär immer, <b>wie es wirkt</b> und wozu es dem Autor dient.</li>
-  </ul>
-
-  <h4>Der Ablauf</h4>
-  <div class="paare">
-    <div><b><span>1–6</span>Vorbereiten</b>Lesen, anstreichen, Notizen machen. Noch kein Aufsatz.</div>
-    <div><b><span>7–12</span>Schreiben</b>Sechs Abschnitte, jeder aus deinen Notizen.</div>
-    <div><b><span>13</span>Prüfen</b>Drei kurze Durchgänge.</div>
-  </div>
-  <a class="weiter" href="#s1"><span><small>Los geht’s</small>1 · Aufgabe lesen</span></a>
-</section>
-
-<div class="phase"><small>Phase 1 · Schritte 1–6</small><h2>Vorbereiten</h2><p>Mit Stift auf dem Textblatt und einem Notizzettel.</p></div>
-
-<section id="s1" data-n="1" data-k="Aufgabe lesen">
-  <h3><span class="nr">SCHRITT 1 VON 13</span>Aufgabe lesen</h3>
-  <p class="ziel">Erst wissen, was verlangt ist. Was verlangt ist, bekommt später den meisten Platz.</p>
-
-  <h4>Das tust du</h4>
-  <ul>
-    <li>Unterstreiche in der Aufgabe jedes <b>Verb</b> und jeden genannten <b>Aspekt</b>.</li>
-  </ul>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Was soll ich tun: analysieren, untersuchen, erschließen, Stellung nehmen?</li>
-    <li>Welche Aspekte nennt die Aufgabe ausdrücklich, zum Beispiel „Argumentation“ oder „sprachliche Gestaltung“?</li>
-    <li>Verlangt sie eine eigene Stellungnahme? Wenn nein: keine eigene Meinung zum Thema.</li>
-    <li>Gibt es mehrere Teilaufgaben? Dann bekommt jede ihren eigenen Teil.</li>
-  </ul>
-  <a class="weiter" href="#s2"><span><small>Weiter</small>2 · Eckdaten sammeln</span></a>
-</section>
-
-<section id="s2" data-n="2" data-k="Eckdaten">
-  <h3><span class="nr">SCHRITT 2 VON 13</span>Eckdaten sammeln</h3>
-  <p class="ziel">Sechs Angaben, die du für den ersten Satz brauchst. Sie stehen meist über oder unter dem Text.</p>
-
-  <h4>Das tust du</h4>
-  <p>Schreib auf deinen Notizzettel:</p>
-  <ol>
-    <li><b>Textsorte</b></li>
-    <li><b>Autor</b> mit Vor- und Nachname</li>
-    <li><b>Titel</b></li>
-    <li><b>Erscheinungsdatum</b></li>
-    <li><b>Quelle</b>: Zeitung oder Internetseite</li>
-    <li><b>Thema</b></li>
-  </ol>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li><b>Thema:</b> Um welche Streitfrage geht es? Ein Satz.</li>
-    <li><b>These:</b> Welche Meinung vertritt der Autor dazu? Ein Satz.</li>
-  </ul>
-
   <details>
     <summary>Textsorte erkennen</summary>
     <div class="innen">
@@ -340,297 +222,43 @@
       </div>
     </div>
   </details>
-  <a class="weiter" href="#s3"><span><small>Weiter</small>3 · Text gliedern</span></a>
 </section>
 
-<section id="s3" data-n="3" data-k="Text gliedern">
-  <h3><span class="nr">SCHRITT 3 VON 13</span>Text gliedern</h3>
-  <p class="ziel">Du zerlegst den Text in drei bis fünf Sinnabschnitte. Daraus wird später Abschnitt 2 deines Aufsatzes.</p>
+<p class="teil">Aufsatz</p>
 
-  <h4>Das tust du</h4>
-  <ol>
-    <li>Lies den Text einmal ganz, ohne Stift.</li>
-    <li>Lies ihn noch einmal und zieh einen Strich, wo etwas Neues beginnt.</li>
-    <li>Schreib an den Rand jedes Abschnitts: die <b>Zeilen</b>, ein <b>Stichwort</b> zum Inhalt und ein <b>Verb</b> dafür, was der Autor dort tut.</li>
-  </ol>
-
-  <h4>Hier beginnt ein neuer Abschnitt</h4>
-  <ul>
-    <li>ein neues Beispiel oder ein neuer Fall</li>
-    <li>Wörter wie „aber“, „doch“, „allerdings“, „dennoch“</li>
-    <li>eine Frage</li>
-    <li>eine Forderung oder ein Appell</li>
-    <li>der Wechsel vom Einzelfall zum Allgemeinen</li>
-  </ul>
-
-  <h4>Verben für den Rand</h4>
-  <p>beschreibt · nennt ein Beispiel · fragt · behauptet · begründet · vergleicht · räumt ein · kritisiert · folgert · fordert</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Womit steigt der Autor ein: Beispiel, Frage, Behauptung?</li>
-    <li>Wo steht seine Hauptaussage?</li>
-    <li>Womit hört er auf: Forderung, Appell, Ausblick?</li>
-    <li>Welches Muster erkenne ich? Ursache – Folge · Pro – Contra · Positivbeispiel – Negativbeispiel · These – Argument – Beispiel</li>
-    <li>Baut ein Gedanke auf dem anderen auf (<b>stringent</b>) oder springt der Autor hin und her (<b>sprunghaft</b>)?</li>
-    <li>Wie ist der Ton: sachlich, emotional, moralisch, provokativ?</li>
-  </ul>
-  <a class="weiter" href="#s4"><span><small>Weiter</small>4 · Argumente prüfen</span></a>
-</section>
-
-<section id="s4" data-n="4" data-k="Argumente">
-  <h3><span class="nr">SCHRITT 4 VON 13</span>Argumente prüfen</h3>
-  <p class="ziel">Ein vollständiges Argument hat drei Teile: <b>Behauptung</b> → <b>Begründung</b> → <b>Beispiel oder Beleg</b>.</p>
-
-  <h4>Das tust du</h4>
-  <ol>
-    <li>Markiere die zwei oder drei wichtigsten Argumente oder Beispiele.</li>
-    <li>Bestimme mit dem Finder, welcher Typ es ist.</li>
-    <li>Notiere zu jedem eine Stärke und eine Schwäche.</li>
-  </ol>
-
-  <h4 id="finder-arg">Argument-Finder: Womit begründet der Autor?</h4>
-  <div class="finder">
-    <div><span>Zahlen, Statistik, Studie, überprüfbare Tatsache</span><b>Faktenargument</b><span class="w">Schwach, wenn es nur ein Einzelfall ist.</span><span class="f">Mit <i>Zahl / Studie</i> (Z. <i>…</i>) stützt sich <i>Autor</i> auf ein Faktenargument. Es überzeugt, weil die Angabe überprüfbar ist, zeigt als Einzelfall aber nicht, wie verbreitet <i>…</i> ist.</span></div>
-    <div><span>Ein Wert, den fast alle teilen: Gerechtigkeit, Freiheit, Menschenwürde</span><b>Wertargument</b><span class="w">Schwach, wenn nur einzelne Gruppen diesen Wert teilen.</span><span class="f"><i>Autor</i> beruft sich auf den Wert <i>…</i> (vgl. Z. <i>…</i>). Dieses Wertargument trägt, soweit die Leser diesen Maßstab teilen.</span></div>
-    <div><span>Eine Expertin, ein Forscher oder eine Institution wird zitiert</span><b>Autoritätsargument</b><span class="w">Schwach, weil andere Experten oft das Gegenteil sagen.</span><span class="f">Mit dem Verweis auf <i>Experte</i> (Z. <i>…</i>) führt er ein Autoritätsargument an. Es verleiht der Aussage Gewicht, ist aber nicht zwingend, weil sich andere Fachleute mit Gegenpositionen anführen ließen.</span></div>
-    <div><span>Vergleich mit einem ähnlichen Fall: „Das bewährt sich auch beim Thema Rauchen.“</span><b>Analogisierendes Argument</b><span class="w">Schwach, wenn der Vergleich nicht überzeugt.</span><span class="f">Der Vergleich mit <i>…</i> (Z. <i>…</i>) ist ein analogisierendes Argument. Er macht <i>…</i> anschaulich, überzeugt aber nur, soweit beide Fälle wirklich vergleichbar sind.</span></div>
-    <div><span>„Jeder weiß doch …“, „Niemand nutzt mehr ein Lexikon.“</span><b>Plausibilitätsargument</b><span class="w">Schwach, wenn scheinbar Selbstverständliches unkritisch behauptet wird.</span><span class="f">Mit „<i>Zitat</i>“ (Z. <i>…</i>) setzt er seine Aussage als selbstverständlich voraus. Dieses Plausibilitätsargument wirkt eingängig, bleibt aber unbelegt.</span></div>
-    <div><span>Drohung oder Mitleid statt einer Begründung</span><b>Scheinargument</b><span class="w">Setzt eine Behauptung ohne wirkliche Begründung durch. Lateinisch: argumentum ad baculum (Argument mit dem Stock), argumentum ad misericordiam (Appell an das Mitleid).</span></div>
-  </div>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Was macht das Beispiel anschaulich oder nachvollziehbar?</li>
-    <li>Was beweist es <b>nicht</b>? Ist es nur ein Einzelfall? Sagt es etwas darüber, wie oft so etwas vorkommt?</li>
-    <li>Nennt der Autor auch Gegenargumente? Räumt er etwas ein?</li>
-  </ul>
-  <a class="weiter" href="#s5"><span><small>Weiter</small>5 · Sprache finden</span></a>
-</section>
-
-<section id="s5" data-n="5" data-k="Sprache finden">
-  <h3><span class="nr">SCHRITT 5 VON 13</span>Sprache finden</h3>
-  <p class="ziel">Du suchst zu sieben Punkten je eine Stelle im Text.</p>
-
-  <h4>Das tust du</h4>
-  <ol>
-    <li>Geh die sieben Punkte der Reihe nach durch.</li>
-    <li>Unterstreiche zu jedem eine Stelle und schreib die <b>Zeile</b> dazu.</li>
-    <li>Notiere daneben in zwei, drei Wörtern die <b>Wirkung</b>.</li>
-  </ol>
-
-  <h4>Die sieben Punkte</h4>
-  <div class="paare">
-    <div><b><span>1</span>Sprachebene</b>Klingt der Text wie eine Zeitung (Standardsprache), wie ein Gespräch unter Freunden (Umgangssprache), wie ein Fachbuch (Fachsprache) oder wie Jugendliche reden (Jugendsprache)?</div>
-    <div><b><span>2</span>Stil</b>Locker (salopp) oder nüchtern? Erklärt der Autor oder spitzt er zu? Stecken die Handlungen in Verben (verbal: man sieht, wer handelt) oder in Nomen auf -ung, -heit, -keit (nominal: verdichtet, wer handelt, bleibt offen)?</div>
-    <div><b><span>3</span>Wortwahl</b>Welche Wörter loben, welche kritisieren? Viele Adjektive? Mehrere Wörter aus demselben Bereich, etwa Krieg oder Krankheit?</div>
-    <div><b><span>4</span>Satzbau</b>Lange Sätze mit Nebensätzen (Hypotaxe)? Kurze Hauptsätze hintereinander (Parataxe)? Unvollständige Sätze (Ellipse)?</div>
-    <div><b><span>5</span>Satzarten</b>Gibt es Fragen, Ausrufe, Aufforderungen? Wozu: überleiten, Gefühl zeigen, auffordern?</div>
-    <div><b><span>6</span>Rhetorische Figuren</b>Bilder, Wiederholungen, Gegensätze, Übertreibungen. Der Stilmittel-Finder unten sagt dir, wie sie heißen.</div>
-    <div><b><span>7</span>Leseransprache</b>Spricht der Autor die Leser an: „wir“, „uns“, „Sie“, Fragen an den Leser? Direkt oder indirekt?</div>
-  </div>
-
-  <h4 id="finder-stil">Stilmittel-Finder: Das siehst du im Text</h4>
-  <div class="finder">
-    <div><span>Ein Bild statt des eigentlichen Worts, ohne „wie“: „brandmarkt“</span><b>Metapher</b><span class="w">veranschaulicht, wertet, verschärft</span><span class="f">Die Metapher „<i>Zitat</i>“ (Z. <i>…</i>) veranschaulicht <i>…</i> und verschärft die Kritik an <i>…</i>.</span></div>
-    <div><span>Ein Vergleich mit „wie“ oder „als“: „stark wie ein Löwe“</span><b>Vergleich</b><span class="w">veranschaulicht</span><span class="f">Der Vergleich „<i>Zitat</i>“ (Z. <i>…</i>) macht <i>…</i> anschaulich.</span></div>
-    <div><span>Eine Sache handelt wie ein Mensch: „Die Angst regiert.“</span><b>Personifikation</b><span class="w">macht lebendig und anschaulich</span><span class="f">Die Personifikation „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> wie ein handelndes Wesen erscheinen.</span></div>
-    <div><span>Eine Frage, auf die niemand antworten soll: „Wer könnte sich dem entziehen?“</span><b>Rhetorische Frage</b><span class="w">bindet den Leser ein, legt Zustimmung nahe</span><span class="f">Die rhetorische Frage „<i>Zitat</i>“ (Z. <i>…</i>) bindet die Leser ein und legt ihnen Zustimmung nahe.</span></div>
-    <div><span>Ein unvollständiger Satz: „Muslime.“</span><b>Ellipse</b><span class="w">hebt hervor, wirkt wie ein Schlagwort</span><span class="f">Die Ellipse „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> wie ein Schlagwort hervortreten.</span></div>
-    <div><span>Mehrere Sätze beginnen gleich: „Wir fordern Freiheit. Wir fordern Gerechtigkeit.“</span><b>Anapher</b><span class="w">verstärkt, prägt ein</span><span class="f">Die Anapher „<i>Zitat</i>“ (Z. <i>…</i>) verleiht der Aussage Nachdruck und prägt sie den Lesern ein.</span></div>
-    <div><span>Sätze sind gleich gebaut: „Heiß ist die Liebe, kalt ist der Schnee.“</span><b>Parallelismus</b><span class="w">ordnet, betont</span><span class="f">Der Parallelismus in Z. <i>…</i> stellt <i>…</i> und <i>…</i> gleichrangig nebeneinander und betont so <i>…</i>.</span></div>
-    <div><span>Zwei Gegensätze stehen nebeneinander: „Friede den Hütten! Krieg den Palästen!“</span><b>Antithese</b><span class="w">macht den Kontrast deutlich</span><span class="f">Die Antithese „<i>Zitat</i>“ (Z. <i>…</i>) stellt <i>…</i> und <i>…</i> scharf gegenüber und macht den Widerspruch sichtbar.</span></div>
-    <div><span>Mehrere Begriffe hintereinander: „Bücher, Hefte, Stifte und Zettel“</span><b>Aufzählung</b><span class="w">zeigt Fülle, verstärkt</span><span class="f">Die Aufzählung „<i>Zitat</i>“ (Z. <i>…</i>) führt die Fülle von <i>…</i> vor Augen.</span></div>
-    <div><span>Es wird Schritt für Schritt stärker: „Er kam, sah und siegte.“</span><b>Klimax</b><span class="w">steigert die Dringlichkeit</span><span class="f">Die Klimax „<i>Zitat</i>“ (Z. <i>…</i>) steigert die Aussage und unterstreicht ihre Dringlichkeit.</span></div>
-    <div><span>Stark übertrieben: „Das habe ich tausendmal gesagt.“</span><b>Hyperbel</b><span class="w">betont, dramatisiert</span><span class="f">Die Hyperbel „<i>Zitat</i>“ (Z. <i>…</i>) übertreibt bewusst und hebt so hervor, wie <i>…</i>.</span></div>
-    <div><span>Gemeint ist das Gegenteil: „Das hat ja hervorragend funktioniert.“</span><b>Ironie</b><span class="w">kritisiert, macht lächerlich</span><span class="f">Mit der ironischen Formulierung „<i>Zitat</i>“ (Z. <i>…</i>) meint <i>Autor</i> das Gegenteil und stellt <i>…</i> bloß.</span></div>
-    <div><span>Etwas Unangenehmes klingt harmlos: „Preisanpassung“</span><b>Euphemismus</b><span class="w">verharmlost, verschleiert</span><span class="f">Der Euphemismus „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> harmloser erscheinen, als es ist.</span></div>
-    <div><span>Ungewohnte Wortstellung: „Groß ist die Freude.“</span><b>Inversion</b><span class="w">hebt das vorangestellte Wort hervor</span><span class="f">Durch die Inversion in Z. <i>…</i> rückt „<i>Wort</i>“ an den Satzanfang und wird besonders betont.</span></div>
-    <div><span>Gleiche Anfangsbuchstaben: „Mann und Maus“</span><b>Alliteration</b><span class="w">prägt ein</span><span class="f">Die Alliteration „<i>Zitat</i>“ (Z. <i>…</i>) macht die Formulierung einprägsam.</span></div>
-    <div><span>Dasselbe Wort kommt mehrmals</span><b>Wiederholung</b><span class="w">betont, prägt ein</span><span class="f">Die Wiederholung von „<i>Wort</i>“ (Z. <i>…</i>) hebt <i>…</i> hervor.</span></div>
-  </div>
-
-  <p class="sz"><span class="k">Anschluss für jeden dieser Sätze <u>passt immer</u></span>Damit unterstützt er seine Absicht, <i>…</i>.</p>
-
-  <h4>Wörter für die Wirkung</h4>
-  <p>veranschaulicht · macht greifbar · betont · hebt hervor · verstärkt · spitzt zu · wertet auf · wertet ab · kritisiert · bindet den Leser ein · legt Zustimmung nahe · weckt Mitgefühl · schafft Nähe · wirkt eindringlich</p>
-
-  <h4>Frag dich bei jeder Stelle</h4>
-  <ul class="frag">
-    <li>Wozu schreibt der Autor das so?</li>
-    <li>Wie hilft es seiner Absicht?</li>
-  </ul>
-  <a class="weiter" href="#s6"><span><small>Weiter</small>6 · Absicht und Plan</span></a>
-</section>
-
-<section id="s6" data-n="6" data-k="Absicht &amp; Plan">
-  <h3><span class="nr">SCHRITT 6 VON 13</span>Absicht klären, Plan machen</h3>
-  <p class="ziel">Jetzt hast du alles gesehen. Leg fest, was der Autor will, und schreib deinen Plan auf.</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Was will der Autor erreichen: informieren, überzeugen, kritisieren, zum Nachdenken anregen, zum Handeln auffordern?</li>
-    <li>Wen spricht er an? Die Leser der Zeitung, also eine breite Öffentlichkeit? Politiker? Betroffene?</li>
-    <li>Erreicht er sein Ziel? Warum, warum nicht?</li>
-  </ul>
-
-  <h4>Das tust du</h4>
-  <ol>
-    <li>Schreib deinen <b>Verstehensentwurf</b> in einem Satz auf. Das ist deine Deutung, wofür der Text eintritt. Er steht am Ende der Einleitung und kommt im Schluss zurück.</li>
-    <li>Schreib die <b>Gliederung</b> auf dein Blatt.</li>
-    <li>Ordne deine Randnotizen den sechs Punkten zu.</li>
-  </ol>
-
-  <h4>Verstehensentwurf</h4>
-  <p class="sz">Der <i>Textsorte</i> lässt sich als Plädoyer dafür lesen, <i>wofür der Autor eintritt</i>.</p>
-  <p>Plädoyer heißt: Der Text tritt für etwas ein. Je nach Text passt auch:</p>
-  <p class="sz">Der <i>Textsorte</i> lässt sich als Kritik an <i>…</i> lesen.</p>
-  <p class="sz">Der <i>Textsorte</i> lässt sich als Appell verstehen, <i>…</i>.</p>
-  <p class="sz">Der <i>Textsorte</i> lässt sich als Warnung vor <i>…</i> lesen.</p>
-
-  <h4>Gliederung</h4>
-  <ol>
-    <li>Einleitung mit Verstehensentwurf</li>
-    <li>Inhalt und Argumentationsaufbau</li>
-    <li>Bewertung der Argumentation</li>
-    <li>Adressaten und Intention</li>
-    <li>Sprachliche Gestaltung</li>
-    <li>Schluss</li>
-  </ol>
-  <a class="weiter" href="#regeln"><span><small>Weiter</small>Regeln fürs Schreiben</span></a>
-</section>
-
-<div class="phase"><small>Phase 2 · Schritte 7–12</small><h2>Schreiben</h2><p>Sechs Abschnitte. Jeder beginnt mit einem neuen Absatz.</p></div>
-
-<section id="regeln" data-k="Regeln">
-  <h3><span class="nr">VOR DEM ERSTEN SATZ</span>Regeln fürs Schreiben</h3>
-
-  <h4>Fünf Regeln für jeden Satz</h4>
-  <ol>
-    <li><b>Präsens.</b> „Esslinger kritisiert“, nicht „kritisierte“.</li>
-    <li><b>Eigene Worte.</b> Nicht abschreiben, nicht nacherzählen.</li>
-    <li><b>Sachlich, ohne „ich“.</b> Ausnahme: eine verlangte Stellungnahme.</li>
-    <li><b>Nachname oder „der Autor“.</b> Nie nur der Vorname.</li>
-    <li><b>Konjunktiv</b>, wenn du wiedergibst, was der Autor behauptet.</li>
-  </ol>
-
-  <h4>Konjunktiv</h4>
-  <p class="sz">Er behauptet, das Verbot <i>sei</i> frauenfeindlich.</p>
-  <p>ist → sei · hat → habe · kann → könne · muss → müsse · will → wolle · soll → solle · wird → werde · gibt → gebe · sind → seien · haben → hätten</p>
-  <p>Ohne Konjunktiv geht es mit „laut“ oder „zufolge“:</p>
-  <p class="sz">Laut <i>Autor</i> ist das Verbot frauenfeindlich.</p>
-
-  <h4 id="zitieren">Zitieren</h4>
-  <div class="paare">
-    <div><b>Wörtlich</b>„schief angeschaut“ (Z. 32). Genau abschreiben, Anführungszeichen, Zeile.</div>
-    <div><b>Sinngemäß</b>(vgl. Z. 17–23). Eigene Worte, keine Anführungszeichen.</div>
-    <div><b>Mehrere Zeilen</b>(Z. 14–15)</div>
-    <div><b>Etwas auslassen</b>[…]</div>
-    <div><b>Etwas ändern oder ergänzen</b>[in eckigen Klammern]</div>
-    <div><b>Zitat im Zitat</b>‚einfache Anführungszeichen‘</div>
-  </div>
-  <ul>
-    <li>Kurze Zitate in den eigenen Satz einbauen.</li>
-    <li>Nur zitieren, was du danach erklärst.</li>
-  </ul>
-
-  <h4 id="verknuepfen">Verbindungswörter</h4>
-  <div class="paare">
-    <div><b>Reihenfolge</b>Ausgangspunkt ist · zunächst · darauf aufbauend · anschließend · schließlich</div>
-    <div><b>Begründung</b>denn · weil · da</div>
-    <div><b>Folge</b>daher · deshalb · folglich · somit · daraus leitet er ab</div>
-    <div><b>Gegensatz</b>jedoch · allerdings · dagegen · vielmehr · zwar … aber</div>
-    <div><b>Ergänzung</b>auch · zudem · darüber hinaus · als weiteren Grund</div>
-    <div><b>Beispiel</b>etwa · zum Beispiel · am Beispiel … zeigt er</div>
-    <div><b>Fazit</b>zusammenfassend · insgesamt</div>
-  </div>
-
-  <h4>Verben für das, was der Autor tut</h4>
-  <div class="paare">
-    <div><b>Thema</b>thematisiert · setzt sich auseinander mit · greift auf</div>
-    <div><b>Meinung</b>stellt die These auf · behauptet · vertritt die Position</div>
-    <div><b>Begründung</b>begründet · belegt · veranschaulicht · zeigt am Beispiel</div>
-    <div><b>Gedankengang</b>leitet über zu · vergleicht · stellt gegenüber · räumt ein · weitet aus</div>
-    <div><b>Schluss</b>folgert · leitet ab · fordert · plädiert für · appelliert an</div>
-    <div><b>Wertung</b>kritisiert · lobt · betont · hebt hervor</div>
-  </div>
-  <a class="weiter" href="#s7"><span><small>Weiter</small>7 · Einleitung</span></a>
-</section>
-
-<section id="s7" data-n="7" data-k="Einleitung">
-  <h3><span class="nr">SCHRITT 7 VON 13 · ABSCHNITT 1</span>Einleitung</h3>
-  <p class="ziel">Zwei bis drei Sätze. Der kürzeste Teil: Der Leser erfährt, welchen Text du untersuchst und wie du ihn verstehst.</p>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">Satz 1 · Eckdaten</span>In seinem <i>Textsorte</i> „<i>Titel</i>“, erschienen am <i>Datum</i> in <i>Quelle</i>, setzt sich <i>Autor</i> mit <i>Thema</i> auseinander.</p>
+<section id="a1" data-n="1" data-k="Einleitung">
+  <h3><span class="nr">ABSCHNITT 1 VON 6</span>Einleitung</h3>
+  <p class="ziel">Drei Sätze. Keine Einzelheiten, keine Zitate.</p>
+  <p class="sz"><span class="k">Satz 1 · Eckdaten</span>In seinem Kommentar „<i>Titel</i>“, erschienen am <i>Datum</i> in <i>Quelle</i>, setzt sich <i>Autor</i> mit <i>Thema</i> auseinander.</p>
   <p class="sz"><span class="k">Satz 2 · Kernfrage</span>Im Mittelpunkt steht die Frage, <i>Streitfrage</i>.</p>
-  <p class="sz"><span class="k">Satz 3 · Verstehensentwurf</span>Der <i>Textsorte</i> lässt sich als Plädoyer dafür lesen, <i>wofür der Autor eintritt</i>.</p>
-  <p class="sz"><span class="k">Oder Satz 2 mit These</span>Dabei stellt er die These auf, dass <i>These im Konjunktiv</i>.</p>
-
-  <h4>Fertige Einleitung zum Abschreiben</h4>
-  <p class="sz">In seinem Kommentar „<i>Titel</i>“, erschienen am <i>Datum</i> in <i>Quelle</i>, setzt sich <i>Autor</i> mit <i>Thema</i> auseinander. Im Mittelpunkt steht die Frage, <i>Streitfrage</i>. Der Kommentar lässt sich als Plädoyer dafür lesen, <i>wofür der Autor eintritt</i>.</p>
-  <p>Bei einer Autorin: „In ihrem Kommentar …“. Bei einer anderen Textsorte das Wort „Kommentar“ zweimal ersetzen.</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Stehen alle sechs Eckdaten drin?</li>
-    <li>Endet die Einleitung mit meinem Verstehensentwurf?</li>
-  </ul>
-
-  <h4 class="n">Vermeide</h4>
-  <ul class="nicht">
-    <li>eigene Meinung</li>
-    <li>Einzelheiten und Zitate aus dem Text</li>
-  </ul>
-
+  <p class="sz"><span class="k">Satz 3 · Verstehensentwurf</span>Der Kommentar lässt sich als Plädoyer dafür lesen, <i>wofür der Autor eintritt</i>.</p>
+  <p class="sz"><span class="k">Satz 3 · andere Enden</span>… lässt sich als Kritik an <i>…</i> lesen.<br>… lässt sich als Appell verstehen, <i>…</i>.<br>… lässt sich als Warnung vor <i>…</i> lesen.</p>
+  <p class="sz"><span class="k">Satz 2 · wenn der Autor eine klare These hat</span>Dabei stellt er die These auf, dass <i>These im Konjunktiv</i>.</p>
+  <p class="hinweis">Autorin: „In ihrem Kommentar …“. Andere Textsorte: „Kommentar“ ersetzen.</p>
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
       <p>In seinem Kommentar „Herzenswärme, gerne für alle“, erschienen am 9. März 2022 in der Süddeutschen Zeitung, setzt sich Detlef Esslinger mit den Reaktionen auf den russischen Angriff auf die Ukraine auseinander. Im Mittelpunkt steht die Frage, wem die Menschen in Deutschland mit Mitgefühl begegnen und wen sie ausgrenzen. Der Kommentar lässt sich als Plädoyer dafür lesen, Hilfsbereitschaft nicht von der Herkunft eines Menschen abhängig zu machen und Menschen nicht allein aufgrund ihrer Nationalität zu verurteilen.</p>
-      <p class="ml">Zweites Beispiel, mit These</p>
-      <p>In ihrem Artikel „Kopftuchzwang, Kopftuchverbot – beides unterdrückt Frauen“, der am 28. September 2022 auf „zett“, einem Ressort von Zeit online, erschienen ist, thematisiert die Autorin Nour Khelefi das anlässlich der Proteste im Iran debattierte Kopftuchverbot. Dabei stellt sie die These auf, dass dieses Verbot genauso frauenfeindlich sei wie der Kopftuchzwang.</p>
     </div>
   </details>
-  <a class="weiter" href="#s8"><span><small>Weiter</small>8 · Inhalt und Aufbau</span></a>
 </section>
 
-<section id="s8" data-n="8" data-k="Inhalt &amp; Aufbau">
-  <h3><span class="nr">SCHRITT 8 VON 13 · ABSCHNITT 2</span>Inhalt und Argumentations&shy;aufbau</h3>
-  <p class="ziel">Geh deine Sinnabschnitte aus Schritt 3 der Reihe nach durch. Pro Abschnitt ein bis drei Sätze: <b>was der Autor tut</b>, <b>was er sagt</b>, <b>in welchen Zeilen</b>.</p>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">Anfang des Textes</span>Ausgangspunkt seiner Argumentation ist <i>…</i>.</p>
-  <p class="sz">Die Beispiele, etwa <i>…</i>, machen <i>…</i> anschaulich.</p>
-  <p class="sz">Von diesen Beispielen leitet <i>Autor</i> zu der Frage über, <i>…</i> (vgl. Z. <i>…</i>).</p>
-  <p class="sz"><span class="k">Mitte</span>Darauf aufbauend vergleicht er <i>…</i> mit <i>…</i>.</p>
-  <p class="sz">Am Beispiel <i>…</i> zeigt er, dass <i>…</i>.</p>
-  <p class="sz">Als weiteren Grund für <i>…</i> nennt <i>Autor</i> <i>…</i> (vgl. Z. <i>…</i>).</p>
-  <p class="sz"><span class="k">Ende des Textes</span>Anschließend weitet er seine Kritik aus: <i>…</i>.</p>
-  <p class="sz">Daraus leitet er die Forderung ab, <i>…</i> (vgl. Z. <i>…</i>).</p>
-
-  <h4>Gerüst, das fast immer passt</h4>
-  <p class="sz">Der Text lässt sich in <i>Zahl</i> Sinnabschnitte gliedern.</p>
-  <p class="sz">Im ersten Abschnitt (Z. <i>…</i>) führt <i>Autor</i> mit <i>einem Beispiel / einer Frage / einer Behauptung</i> in das Thema ein.</p>
-  <p class="sz">Im zweiten Abschnitt (Z. <i>…</i>) entfaltet er seine These, <i>These im Konjunktiv</i>.</p>
-  <p class="sz">Diese stützt er im dritten Abschnitt (Z. <i>…</i>) mit <i>…</i>.</p>
-  <p class="sz">Anschließend geht er auf den Einwand ein, <i>…</i>, und entkräftet ihn (vgl. Z. <i>…</i>).</p>
-  <p class="sz">Der Text endet mit <i>der Forderung / dem Appell</i>, <i>…</i> (vgl. Z. <i>…</i>).</p>
-  <p class="sz"><span class="k">Letzter Satz des Abschnitts</span>Die Argumentation folgt damit dem Muster <i>These – Argument – Beispiel</i> und ist <i>stringent / sprunghaft</i> aufgebaut.</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Steht hinter jedem Sinnabschnitt eine Zeilenangabe?</li>
-    <li>Sage ich, was der Autor <b>tut</b> (vergleicht, folgert, fordert), nicht nur, was dasteht?</li>
-    <li>So viel wie nötig, so wenig wie möglich?</li>
-  </ul>
-
-  <h4 class="n">Vermeide</h4>
-  <ul class="nicht">
-    <li>nacherzählen: „Dann sagt er … Dann sagt er …“</li>
-    <li>bewerten, das kommt erst im nächsten Abschnitt</li>
-    <li>jedes Detail wiedergeben</li>
-  </ul>
-
+<section id="a2" data-n="2" data-k="Inhalt &amp; Aufbau">
+  <h3><span class="nr">ABSCHNITT 2 VON 6</span>Inhalt und Argumentations&shy;aufbau</h3>
+  <p class="ziel">Der Reihe nach durch den Text. Pro Textabschnitt ein bis drei Sätze, am Ende die Zeilen.</p>
+  <p class="sz"><span class="k">Anfang des Textes</span>Ausgangspunkt seiner Argumentation ist <i>…</i>. Die Beispiele, etwa <i>…</i>, machen <i>…</i> anschaulich. Von diesen Beispielen leitet <i>Autor</i> zu der Frage über, <i>…</i> (vgl. Z. <i>…</i>).</p>
+  <p class="sz"><span class="k">Mitte</span>Darauf aufbauend vergleicht er <i>…</i> mit <i>…</i>. Am Beispiel <i>…</i> zeigt er, dass <i>…</i>. Als weiteren Grund für <i>…</i> nennt <i>Autor</i> <i>…</i> (vgl. Z. <i>…</i>).</p>
+  <p class="sz"><span class="k">Ende des Textes</span>Anschließend weitet er seine Kritik aus: <i>…</i>. Daraus leitet er die Forderung ab, <i>…</i> (vgl. Z. <i>…</i>).</p>
+  <details>
+    <summary>Andere Sätze, falls der Text anders läuft</summary>
+    <div class="innen fest">
+      <p class="sz">Zunächst führt <i>Autor</i> mit <i>einem Beispiel / einer Frage</i> in das Thema ein (vgl. Z. <i>…</i>).</p>
+      <p class="sz">Dann stellt er die These auf, <i>These im Konjunktiv</i> (vgl. Z. <i>…</i>).</p>
+      <p class="sz">Diese stützt er mit <i>…</i> (vgl. Z. <i>…</i>).</p>
+      <p class="sz">Anschließend geht er auf den Einwand ein, <i>…</i>, und entkräftet ihn (vgl. Z. <i>…</i>).</p>
+      <p class="sz">Der Text endet mit dem Appell, <i>…</i> (vgl. Z. <i>…</i>).</p>
+    </div>
+  </details>
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
@@ -639,98 +267,54 @@
       <p><b>Anschließend weitet er seine Kritik aus:</b> An Berichten über Anfeindungen gegen Menschen aus Russland zeigt er, dass auch sie wegen ihrer Herkunft ausgegrenzt werden. Daraus leitet er die Forderung ab, Putins Krieg nicht den Menschen aus Russland insgesamt anzulasten und Sanktionen nicht pauschal anzulegen (vgl. Z. 31–41).</p>
     </div>
   </details>
-  <a class="weiter" href="#s9"><span><small>Weiter</small>9 · Bewertung</span></a>
 </section>
 
-<section id="s9" data-n="9" data-k="Bewertung">
-  <h3><span class="nr">SCHRITT 9 VON 13 · ABSCHNITT 3</span>Bewertung der Argumentation</h3>
-  <p class="ziel">Nimm ein oder zwei wichtige Beispiele aus Schritt 4. Zeig erst, <b>warum sie überzeugen</b>, dann, <b>was sie nicht beweisen</b>.</p>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">Überleitung</span>Besonders greifbar wird diese Kritik am Beispiel <i>…</i>.</p>
-  <p class="sz"><span class="k">Stärke</span><i>Autor</i> räumt ein, dass <i>Gegenargument im Konjunktiv</i>, stellt dem aber <i>…</i> gegenüber (vgl. Z. <i>…</i>).</p>
-  <p class="sz">Das macht seinen Einwand nachvollziehbar: <i>…</i>.</p>
-  <p class="sz"><span class="k">Grenze</span>Der Fall zeigt jedoch nicht, <i>…</i>.</p>
-  <p class="sz">Auch das Beispiel <i>…</i> veranschaulicht <i>…</i>, ohne zu zeigen, wie oft so etwas vorkommt.</p>
-  <p class="sz"><span class="k">Mit Argumenttyp</span>Dabei handelt es sich um ein <i>Argumenttyp</i>. Es ist nur begrenzt stichhaltig, weil <i>…</i>.</p>
-  <p>Für jeden Argumenttyp steht ein fertiger Satz im <a class="q" href="#finder-arg">Argument-Finder</a>.</p>
-  <p class="sz"><span class="k">Gesamturteil am Ende</span>Insgesamt stützt sich <i>Autor</i> vor allem auf <i>Beispiele / Zahlen / Vergleiche</i>. Sie veranschaulichen seine These, belegen sie aber nicht umfassend.</p>
-  <p class="sz"><span class="k">oder</span>Insgesamt ist die Argumentation nachvollziehbar aufgebaut und überwiegend <i>sachlich / emotional</i>.</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Habe ich mein Urteil begründet?</li>
-    <li>Habe ich Stärke <b>und</b> Grenze genannt?</li>
-  </ul>
-
-  <h4 class="n">Vermeide</h4>
-  <ul class="nicht">
-    <li>deine Meinung zum Thema. Du prüfst, wie gut der Autor begründet, nicht, ob er recht hat.</li>
-  </ul>
-
+<section id="a3" data-n="3" data-k="Bewertung">
+  <h3><span class="nr">ABSCHNITT 3 VON 6</span>Bewertung der Argumentation</h3>
+  <p class="ziel">Ein oder zwei wichtige Beispiele: erst, warum sie überzeugen, dann, was sie nicht beweisen. Nicht deine Meinung zum Thema.</p>
+  <p class="sz"><span class="k">Einstieg</span>Besonders greifbar wird diese Kritik am Beispiel <i>…</i>.</p>
+  <p class="sz"><span class="k">Stärke</span><i>Autor</i> räumt ein, dass <i>Gegenargument im Konjunktiv</i>, stellt dem aber <i>…</i> gegenüber (vgl. Z. <i>…</i>). Das macht seinen Einwand nachvollziehbar: <i>…</i>.</p>
+  <p class="sz"><span class="k">Grenze</span>Der Fall zeigt jedoch nicht, <i>…</i>. Auch das Beispiel <i>…</i> (vgl. Z. <i>…</i>) veranschaulicht <i>…</i>, ohne zu zeigen, wie oft so etwas vorkommt.</p>
+  <p class="sz"><span class="k">Urteil <u>passt fast immer</u></span>Insgesamt stützt sich <i>Autor</i> vor allem auf Beispiele. Sie veranschaulichen seine These, belegen sie aber nicht umfassend.</p>
+  <p class="hinweis">Fertiger Satz je Argumenttyp: <a class="q" href="#arg">Argumente</a></p>
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
       <p><b>Besonders greifbar wird diese Kritik</b> am Beispiel Fürstenfeldbruck. Esslinger räumt ein, dass es organisatorische Gründe für die Verlegung geben könne, stellt diesen aber die Folgen für Menschen gegenüber, die sich vor Ort ein soziales Umfeld aufgebaut haben (vgl. Z. 17–23). Das macht seinen Einwand nachvollziehbar: Auch eine organisatorisch begründete Entscheidung kann die Betroffenen hart treffen. Der Fall zeigt jedoch nicht, welche Motive die Verantwortlichen tatsächlich hatten oder wie verbreitet eine ungleiche Behandlung insgesamt war. Auch das Beispiel der gemobbten Schülerin (vgl. Z. 33–35) veranschaulicht pauschale Schuldzuweisungen, ohne zu zeigen, wie oft so etwas vorkommt.</p>
     </div>
   </details>
-  <a class="weiter" href="#s10"><span><small>Weiter</small>10 · Leser und Absicht</span></a>
 </section>
 
-<section id="s10" data-n="10" data-k="Leser &amp; Absicht">
-  <h3><span class="nr">SCHRITT 10 VON 13 · ABSCHNITT 4</span>Adressaten und Intention</h3>
-  <p class="ziel">Drei Sätze aus Schritt 6: <b>an wen</b> er schreibt, was er <b>nicht</b> will, was er <b>will</b>.</p>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">An wen</span>Mit diesen Beispielen richtet sich <i>Autor</i> an die Leserinnen und Leser der <i>Zeitung</i> und damit an <i>Zielgruppe</i>.</p>
+<section id="a4" data-n="4" data-k="Leser &amp; Absicht">
+  <h3><span class="nr">ABSCHNITT 4 VON 6</span>Adressaten und Intention</h3>
+  <p class="ziel">Drei Sätze: an wen er schreibt, was er nicht will, was er will.</p>
+  <p class="sz"><span class="k">An wen</span>Mit diesen Beispielen richtet sich <i>Autor</i> an die Leserinnen und Leser der <i>Zeitung</i> und damit an eine breitere Öffentlichkeit, die die Debatte um <i>…</i> verfolgt.</p>
   <p class="sz"><span class="k">Was er nicht will, was er will</span>Er will <i>…</i> nicht <i>…</i>. Vielmehr regt er sein Publikum dazu an, <i>…</i>.</p>
-  <p class="sz"><span class="k">An wen, bei einer großen Zeitung <u>passt immer</u></span>Als Kommentar in einer überregionalen Tageszeitung richtet sich der Text an eine breite, politisch interessierte Öffentlichkeit.</p>
-  <p class="sz"><span class="k">Absicht: überzeugen</span><i>Autor</i> will seine Leser davon überzeugen, dass <i>…</i>.</p>
-  <p class="sz"><span class="k">Absicht: aufmerksam machen</span><i>Autor</i> will auf <i>Missstand</i> aufmerksam machen und zum Nachdenken darüber anregen.</p>
-  <p class="sz"><span class="k">Absicht: auffordern</span><i>Autor</i> ruft seine Leser dazu auf, <i>…</i>.</p>
-  <p class="sz"><span class="k">Größerer Rahmen</span>Mit seiner Forderung nach <i>…</i> trägt er <i>…</i> auch in die politische Debatte (vgl. Z. <i>…</i>).</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Knüpft mein erster Satz an den vorigen Abschnitt an? „Mit diesen Beispielen …“ statt „Außerdem …“.</li>
-    <li>Ist klar, was der Autor erreichen will?</li>
-  </ul>
-
+  <p class="sz"><span class="k">Zusatz</span>Mit seiner Forderung nach <i>…</i> trägt er <i>…</i> auch in die politische Debatte (vgl. Z. <i>…</i>).</p>
+  <p class="sz"><span class="k">Andere Absichten</span>Er will seine Leser davon überzeugen, dass <i>…</i>.<br>Er will auf <i>…</i> aufmerksam machen und zum Nachdenken anregen.<br>Er ruft seine Leser dazu auf, <i>…</i>.</p>
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
       <p><b>Mit diesen Beispielen</b> richtet sich Esslinger an die Leserinnen und Leser der Süddeutschen Zeitung und damit an eine breitere Öffentlichkeit, die die Debatte um Flucht und Sanktionen verfolgt. Er will die Hilfe für ukrainische Geflüchtete nicht schlechtreden. Vielmehr regt er sein Publikum dazu an, die Maßstäbe zu prüfen, nach denen es Hilfsbedürftige wahrnimmt und anderen Menschen Verantwortung zuschreibt. Mit seiner Forderung nach begrenzten Sanktionen trägt er diese Unterscheidung auch in die politische Debatte (vgl. Z. 36–41).</p>
     </div>
   </details>
-  <a class="weiter" href="#s11"><span><small>Weiter</small>11 · Sprache</span></a>
 </section>
 
-<section id="s11" data-n="11" data-k="Sprache">
-  <h3><span class="nr">SCHRITT 11 VON 13 · ABSCHNITT 5</span>Sprachliche Gestaltung</h3>
-  <p class="ziel">Jede Beobachtung besteht aus drei Teilen. Fehlt einer, zählt sie nicht.</p>
-
-  <h4>Der Dreischritt</h4>
-  <div class="drei">
-    <div><span>1 · Benennen</span><span>Als rhetorische Figur verschärft die Metapher</span></div>
-    <div><span>2 · Belegen</span><span>„brandmarkt“ (Z. 40)</span></div>
-    <div><span>3 · Wirkung</span><span>die Kritik: Menschen werden abgestempelt, statt nach ihrer Verantwortung beurteilt zu werden.</span></div>
-  </div>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">Überleitung <u>passt immer</u></span>Diese Absicht unterstützt die sprachliche Gestaltung.</p>
-  <p class="sz"><span class="k">1 · Sprachebene</span>Die Sprachebene ist überwiegend <i>standardsprachlich</i>. Die <i>alltagsnahe</i> Wendung „<i>Zitat</i>“ (Z. <i>…</i>) macht <i>…</i> greifbar.</p>
-  <p class="sz"><span class="k">2 · Stil</span>Im Stil wechselt <i>Autor</i> zwischen <i>erklärenden</i> und <i>zugespitzten</i> Passagen. Die Wendung „<i>Zitat</i>“ (Z. <i>…</i>) klingt salopp und <i>Wirkung</i>.</p>
+<section id="a5" data-n="5" data-k="Sprache">
+  <h3><span class="nr">ABSCHNITT 5 VON 6</span>Sprachliche Gestaltung</h3>
+  <p class="ziel">Sieben Punkte. Jeder Satz hat drei Teile: <b>Name</b>, <b>Zitat mit Zeile</b>, <b>Wirkung</b>.</p>
+  <p class="sz"><span class="k">Erster Satz <u>passt immer</u></span>Diese Absicht unterstützt die sprachliche Gestaltung.</p>
+  <p class="sz"><span class="k">1 · Sprachebene</span>Die Sprachebene ist überwiegend standardsprachlich. Die <i>alltagsnahe</i> Wendung „<i>Zitat</i>“ (Z. <i>…</i>) macht <i>…</i> greifbar.</p>
+  <p class="sz"><span class="k">2 · Stil</span>Im Stil wechselt <i>Autor</i> zwischen erklärenden und zugespitzten Passagen. Die Wendung „<i>Zitat</i>“ (Z. <i>…</i>) klingt salopp und <i>Wirkung</i>.</p>
   <p class="sz"><span class="k">3 · Wortwahl</span>In der Wortwahl stehen „<i>Zitat</i>“ (Z. <i>…</i>) und „<i>Zitat</i>“ (Z. <i>…</i>) für entgegengesetzte Wertungen. <i>Autor</i> lobt damit <i>…</i>, kritisiert aber <i>…</i>.</p>
   <p class="sz"><span class="k">4 · Satzbau</span>Auch der Satzbau spitzt zu: Die Ellipse „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> wie ein Schlagwort hervortreten.</p>
   <p class="sz"><span class="k">5 · Satzarten</span>Bei den Satzarten fällt die Frage „<i>Zitat</i>“ (Z. <i>…</i>) auf: Sie leitet von <i>…</i> zu <i>…</i> über.</p>
   <p class="sz"><span class="k">6 · Rhetorische Figuren</span>Als rhetorische Figur verschärft die <i>Metapher</i> „<i>Zitat</i>“ (Z. <i>…</i>) die Kritik: <i>…</i>.</p>
   <p class="sz"><span class="k">7 · Leseransprache</span>Die Leseransprache ist <i>direkt / indirekt</i>: „<i>Zitat</i>“ (Z. <i>…</i>) <i>Wirkung</i>.</p>
-
-  <p class="sz"><span class="k">Letzter Satz des Abschnitts</span>Insgesamt stützt die sprachliche Gestaltung damit die Absicht des Autors, <i>…</i>.</p>
-  <p>Für jedes Stilmittel steht ein fertiger Satz im <a class="q" href="#finder-stil">Stilmittel-Finder</a>.</p>
-
+  <p class="sz"><span class="k">Letzter Satz <u>passt immer</u></span>Insgesamt stützt die sprachliche Gestaltung damit die Absicht des Autors, <i>…</i>.</p>
+  <p class="hinweis">Fertiger Satz je Stilmittel: <a class="q" href="#stil">Stilmittel</a></p>
   <details>
-    <summary>Fertige Sätze für häufige Fälle</summary>
+    <summary>Mehr fertige Sätze</summary>
     <div class="innen fest">
       <p class="sz"><span class="k">Standardsprache <u>passt fast immer</u></span>Die Sprachebene ist durchgehend standardsprachlich. Der Text ist dadurch für ein breites Publikum verständlich und wirkt seriös.</p>
       <p class="sz"><span class="k">Umgangssprache</span>Umgangssprachliche Wendungen wie „<i>Zitat</i>“ (Z. <i>…</i>) schaffen Nähe zum Leser.</p>
@@ -747,20 +331,6 @@
       <p class="sz"><span class="k">Keine direkte Ansprache</span>Der Autor spricht seine Leser nicht direkt an; die Leseransprache bleibt indirekt.</p>
     </div>
   </details>
-
-  <h4>Frag dich bei jedem Satz</h4>
-  <ul class="frag">
-    <li>Benannt, belegt, Wirkung erklärt?</li>
-    <li>Hängt die Wirkung mit der Absicht des Autors zusammen?</li>
-  </ul>
-
-  <h4 class="n">Vermeide</h4>
-  <ul class="nicht">
-    <li>Mittel nur aufzählen</li>
-    <li>leere Wirkungen wie „macht den Text interessant“</li>
-    <li>vom Einzelfall aufs Ganze schließen: Ein nominales Beispiel macht den Text nicht zum Nominalstil.</li>
-  </ul>
-
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
@@ -769,115 +339,150 @@
       <p>Bei den Satzarten fällt die Frage „Woher rührt die Herzenswärme?“ (Z. 8) auf: Sie leitet vom Beispiel zur Suche nach Gründen über. Als rhetorische Figur verschärft die Metapher „brandmarkt“ (Z. 40) die Kritik: Menschen werden wegen ihrer Zugehörigkeit abgestempelt, statt nach ihrer Verantwortung beurteilt zu werden. Die Leseransprache ist indirekt: „Wer könnte sich diesem Impuls entziehen?“ (Z. 29–30) erwartet Zustimmung zur Hilfe für Vertriebene. Beim anschließenden Wechsel zu den Anfeindungen gegen Menschen aus Russland (vgl. Z. 31–35) soll das Publikum prüfen, wem es Mitgefühl entgegenbringt.</p>
     </div>
   </details>
-  <a class="weiter" href="#s12"><span><small>Weiter</small>12 · Schluss</span></a>
 </section>
 
-<section id="s12" data-n="12" data-k="Schluss">
-  <h3><span class="nr">SCHRITT 12 VON 13 · ABSCHNITT 6</span>Schluss</h3>
-  <p class="ziel">Vier Bausteine in dieser Reihenfolge. Nichts Neues mehr, nichts doppelt.</p>
-
-  <h4>So schreibst du</h4>
-  <p class="sz"><span class="k">1 · Fazit: Absicht, dann der Weg dorthin</span>Zusammenfassend will <i>Autor</i> seine Leser dafür gewinnen, <i>…</i>. Dazu führt er von <i>Anfang</i> über <i>Mitte</i> zu <i>Ende</i>.</p>
-  <p class="sz"><span class="k">2 · Verstehensentwurf aufgreifen</span>Der Verstehensentwurf bestätigt sich und lässt sich präzisieren: <i>Autor</i> <i>…</i> nicht <i>…</i>, sondern <i>…</i>.</p>
-  <p class="sz"><span class="k">3 · Ausklang als Bewertung</span>Der <i>Textsorte</i> überzeugt besonders darin, <i>…</i>; <i>…</i> kann er damit allerdings nicht belegen.</p>
-  <p class="sz"><span class="k">oder, bei einem Kommentar</span>Der Text erfüllt seine Funktion als Kommentar: Er bezieht klar Stellung und begründet sie nachvollziehbar.</p>
-  <p class="sz"><span class="k">oder als offene Frage</span>Offen bleibt, <i>…</i>.</p>
-  <p class="sz"><span class="k">oder als Ausblick</span>Ob <i>…</i>, wird sich zeigen, wenn <i>…</i>.</p>
-  <p class="sz"><span class="k">4 · Stellungnahme, nur wenn verlangt</span>Meiner Ansicht nach <i>…</i>, weil <i>…</i>.</p>
-
-  <h4>Frag dich</h4>
-  <ul class="frag">
-    <li>Erfüllt der Text seine Funktion?</li>
-    <li>Wie überzeugend argumentiert der Autor insgesamt?</li>
-    <li>Welche Rolle spielt der Text in der gesellschaftlichen Debatte?</li>
-  </ul>
-
-  <h4 class="n">Vermeide</h4>
-  <ul class="nicht">
-    <li>neue Beobachtungen</li>
-    <li>alles noch einmal wiederholen</li>
-    <li>eigene Meinung zum Thema, wenn sie nicht verlangt ist</li>
-  </ul>
-
+<section id="a6" data-n="6" data-k="Schluss">
+  <h3><span class="nr">ABSCHNITT 6 VON 6</span>Schluss</h3>
+  <p class="ziel">Drei Bausteine. Nichts Neues mehr.</p>
+  <p class="sz"><span class="k">1 · Fazit</span>Zusammenfassend will <i>Autor</i> seine Leser dafür gewinnen, <i>…</i>. Dazu führt er von <i>Anfang</i> über <i>Mitte</i> zu <i>Ende</i>.</p>
+  <p class="sz"><span class="k">2 · Verstehensentwurf</span>Der Verstehensentwurf bestätigt sich und lässt sich präzisieren: <i>Autor</i> <i>…</i> nicht <i>…</i>, sondern <i>…</i>.</p>
+  <p class="sz"><span class="k">3 · Urteil</span>Der Kommentar überzeugt besonders darin, <i>…</i>; <i>…</i> kann er damit allerdings nicht belegen.</p>
+  <p class="sz"><span class="k">3 · Urteil, einfacher</span>Der Text erfüllt seine Funktion als Kommentar: Er bezieht klar Stellung und begründet sie nachvollziehbar.</p>
+  <p class="sz"><span class="k">Stellungnahme · nur wenn verlangt</span>Meiner Ansicht nach <i>…</i>, weil <i>…</i>.</p>
   <details>
     <summary>Beispiel ansehen</summary>
     <div class="innen muster">
       <p><b>Zusammenfassend will Esslinger</b> seine Leser dafür gewinnen, Hilfe und Schuldzuweisungen nicht an die Herkunft zu knüpfen. Dazu führt er von konkreten Hilfsbeispielen über den Vergleich der Aufnahme verschiedener Geflüchteter zur Kritik an pauschalen Vorwürfen gegen Menschen aus Russland. <b>Der Verstehensentwurf bestätigt sich</b> und lässt sich präzisieren: Esslinger stellt die Hilfe für ukrainische Geflüchtete nicht infrage, sondern prüft, wo Solidarität aufhört und Ausgrenzung beginnt. Der Kommentar überzeugt besonders darin, diese Spannung anhand konkreter Fälle sichtbar zu machen; deren Häufigkeit kann er damit allerdings nicht belegen.</p>
     </div>
   </details>
-  <a class="weiter" href="#s13"><span><small>Weiter</small>13 · Kontrolle</span></a>
 </section>
 
-<div class="phase"><small>Phase 3 · Schritt 13</small><h2>Prüfen</h2><p>Drei getrennte Durchgänge. Tippen hakt ab.</p></div>
+<section id="stil" data-k="Stilmittel">
+  <h3><span class="nr">NACHSCHLAGEN</span>Stilmittel</h3>
+  <p class="ziel">Das siehst du im Text → so heißt es → so schreibst du.</p>
+  <div class="finder">
+    <div><span>Ein Bild statt des eigentlichen Worts, ohne „wie“: „brandmarkt“</span><b>Metapher</b><span class="f">Die Metapher „<i>Zitat</i>“ (Z. <i>…</i>) veranschaulicht <i>…</i> und verschärft die Kritik an <i>…</i>.</span></div>
+    <div><span>Ein Vergleich mit „wie“ oder „als“: „stark wie ein Löwe“</span><b>Vergleich</b><span class="f">Der Vergleich „<i>Zitat</i>“ (Z. <i>…</i>) macht <i>…</i> anschaulich.</span></div>
+    <div><span>Eine Sache handelt wie ein Mensch: „Die Angst regiert.“</span><b>Personifikation</b><span class="f">Die Personifikation „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> wie ein handelndes Wesen erscheinen.</span></div>
+    <div><span>Eine Frage, auf die niemand antworten soll: „Wer könnte sich dem entziehen?“</span><b>Rhetorische Frage</b><span class="f">Die rhetorische Frage „<i>Zitat</i>“ (Z. <i>…</i>) bindet die Leser ein und legt ihnen Zustimmung nahe.</span></div>
+    <div><span>Ein unvollständiger Satz: „Muslime.“</span><b>Ellipse</b><span class="f">Die Ellipse „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> wie ein Schlagwort hervortreten.</span></div>
+    <div><span>Mehrere Sätze beginnen gleich: „Wir fordern Freiheit. Wir fordern Gerechtigkeit.“</span><b>Anapher</b><span class="f">Die Anapher „<i>Zitat</i>“ (Z. <i>…</i>) verleiht der Aussage Nachdruck und prägt sie den Lesern ein.</span></div>
+    <div><span>Sätze sind gleich gebaut: „Heiß ist die Liebe, kalt ist der Schnee.“</span><b>Parallelismus</b><span class="f">Der Parallelismus in Z. <i>…</i> stellt <i>…</i> und <i>…</i> gleichrangig nebeneinander und betont so <i>…</i>.</span></div>
+    <div><span>Zwei Gegensätze stehen nebeneinander: „Friede den Hütten! Krieg den Palästen!“</span><b>Antithese</b><span class="f">Die Antithese „<i>Zitat</i>“ (Z. <i>…</i>) stellt <i>…</i> und <i>…</i> scharf gegenüber und macht den Widerspruch sichtbar.</span></div>
+    <div><span>Mehrere Begriffe hintereinander: „Bücher, Hefte, Stifte und Zettel“</span><b>Aufzählung</b><span class="f">Die Aufzählung „<i>Zitat</i>“ (Z. <i>…</i>) führt die Fülle von <i>…</i> vor Augen.</span></div>
+    <div><span>Es wird Schritt für Schritt stärker: „Er kam, sah und siegte.“</span><b>Klimax</b><span class="f">Die Klimax „<i>Zitat</i>“ (Z. <i>…</i>) steigert die Aussage und unterstreicht ihre Dringlichkeit.</span></div>
+    <div><span>Stark übertrieben: „Das habe ich tausendmal gesagt.“</span><b>Hyperbel</b><span class="f">Die Hyperbel „<i>Zitat</i>“ (Z. <i>…</i>) übertreibt bewusst und hebt so hervor, wie <i>…</i>.</span></div>
+    <div><span>Gemeint ist das Gegenteil: „Das hat ja hervorragend funktioniert.“</span><b>Ironie</b><span class="f">Mit der ironischen Formulierung „<i>Zitat</i>“ (Z. <i>…</i>) meint <i>Autor</i> das Gegenteil und stellt <i>…</i> bloß.</span></div>
+    <div><span>Etwas Unangenehmes klingt harmlos: „Preisanpassung“</span><b>Euphemismus</b><span class="f">Der Euphemismus „<i>Zitat</i>“ (Z. <i>…</i>) lässt <i>…</i> harmloser erscheinen, als es ist.</span></div>
+    <div><span>Ungewohnte Wortstellung: „Groß ist die Freude.“</span><b>Inversion</b><span class="f">Durch die Inversion in Z. <i>…</i> rückt „<i>Wort</i>“ an den Satzanfang und wird besonders betont.</span></div>
+    <div><span>Gleiche Anfangsbuchstaben: „Mann und Maus“</span><b>Alliteration</b><span class="f">Die Alliteration „<i>Zitat</i>“ (Z. <i>…</i>) macht die Formulierung einprägsam.</span></div>
+    <div><span>Dasselbe Wort kommt mehrmals</span><b>Wiederholung</b><span class="f">Die Wiederholung von „<i>Wort</i>“ (Z. <i>…</i>) hebt <i>…</i> hervor.</span></div>
+  </div>
+  <p class="sz"><span class="k">Anschluss für jeden dieser Sätze <u>passt immer</u></span>Damit unterstützt er seine Absicht, <i>…</i>.</p>
+</section>
 
-<section id="s13" data-n="13" data-k="Kontrolle">
-  <h3><span class="nr">SCHRITT 13 VON 13</span>Kontrolle</h3>
+<section id="arg" data-k="Argumente">
+  <h3><span class="nr">NACHSCHLAGEN</span>Argumente</h3>
+  <p class="ziel">Womit begründet der Autor? → so heißt es → so schreibst du.</p>
+  <div class="finder">
+    <div><span>Zahlen, Statistik, Studie, überprüfbare Tatsache</span><b>Faktenargument</b><span class="f">Mit <i>Zahl / Studie</i> (Z. <i>…</i>) stützt sich <i>Autor</i> auf ein Faktenargument. Es überzeugt, weil die Angabe überprüfbar ist, zeigt als Einzelfall aber nicht, wie verbreitet <i>…</i> ist.</span></div>
+    <div><span>Ein Wert, den fast alle teilen: Gerechtigkeit, Freiheit, Menschenwürde</span><b>Wertargument</b><span class="f"><i>Autor</i> beruft sich auf den Wert <i>…</i> (vgl. Z. <i>…</i>). Dieses Wertargument trägt, soweit die Leser diesen Maßstab teilen.</span></div>
+    <div><span>Eine Expertin, ein Forscher oder eine Institution wird zitiert</span><b>Autoritätsargument</b><span class="f">Mit dem Verweis auf <i>Experte</i> (Z. <i>…</i>) führt er ein Autoritätsargument an. Es verleiht der Aussage Gewicht, ist aber nicht zwingend, weil sich andere Fachleute mit Gegenpositionen anführen ließen.</span></div>
+    <div><span>Vergleich mit einem ähnlichen Fall: „Das bewährt sich auch beim Thema Rauchen.“</span><b>Analogisierendes Argument</b><span class="f">Der Vergleich mit <i>…</i> (Z. <i>…</i>) ist ein analogisierendes Argument. Er macht <i>…</i> anschaulich, überzeugt aber nur, soweit beide Fälle wirklich vergleichbar sind.</span></div>
+    <div><span>„Jeder weiß doch …“, „Niemand nutzt mehr ein Lexikon.“</span><b>Plausibilitätsargument</b><span class="f">Mit „<i>Zitat</i>“ (Z. <i>…</i>) setzt er seine Aussage als selbstverständlich voraus. Dieses Plausibilitätsargument wirkt eingängig, bleibt aber unbelegt.</span></div>
+    <div><span>Drohung oder Mitleid statt einer Begründung</span><b>Scheinargument</b><span class="f">Statt einer Begründung setzt <i>Autor</i> in Z. <i>…</i> auf <i>Drohung / Mitleid</i>. Das ist ein Scheinargument: Es soll die Behauptung durchsetzen, begründet sie aber nicht.</span></div>
+  </div>
+</section>
 
-  <h4>Durchgang 1 · Stimmt der Inhalt?</h4>
-  <ul class="check">
-    <li><label><input type="checkbox"><span>Einleitung: Textsorte, Autor, Titel, Datum, Quelle, Thema</span></label></li>
-    <li><label><input type="checkbox"><span>Einleitung endet mit dem Verstehensentwurf</span></label></li>
-    <li><label><input type="checkbox"><span>Jede Aussage über den Text hat eine Zeilenangabe</span></label></li>
-    <li><label><input type="checkbox"><span>Zitate sind wörtlich genau</span></label></li>
-    <li><label><input type="checkbox"><span>Jedes Sprachmittel: benannt, belegt, Wirkung</span></label></li>
-    <li><label><input type="checkbox"><span>Alles aus der Aufgabe ist bearbeitet</span></label></li>
-    <li><label><input type="checkbox"><span>Schluss greift den Verstehensentwurf auf</span></label></li>
+<section id="regeln" data-k="Regeln">
+  <h3><span class="nr">NACHSCHLAGEN</span>Regeln</h3>
+  <ol>
+    <li><b>Präsens.</b> „Esslinger kritisiert“, nicht „kritisierte“.</li>
+    <li><b>Eigene Worte.</b> Nicht abschreiben, nicht nacherzählen.</li>
+    <li><b>Kein „ich“.</b> Ausnahme: verlangte Stellungnahme.</li>
+    <li><b>Nachname oder „der Autor“.</b> Nie nur der Vorname.</li>
+    <li><b>Konjunktiv</b>, wenn du wiedergibst, was der Autor behauptet.</li>
+  </ol>
+  <p class="sz"><span class="k">Konjunktiv</span>Er behauptet, das Verbot <i>sei</i> frauenfeindlich.</p>
+  <p>ist → sei · hat → habe · kann → könne · muss → müsse · will → wolle · soll → solle · wird → werde · gibt → gebe · sind → seien · haben → hätten</p>
+  <p class="sz"><span class="k">Ohne Konjunktiv</span>Laut <i>Autor</i> ist das Verbot frauenfeindlich.</p>
+</section>
+
+<section id="zitieren" data-k="Zitieren">
+  <h3><span class="nr">NACHSCHLAGEN</span>Zitieren</h3>
+  <div class="paare">
+    <div><b>Wörtlich</b>„schief angeschaut“ (Z. 32)</div>
+    <div><b>Sinngemäß, eigene Worte</b>(vgl. Z. 17–23)</div>
+    <div><b>Mehrere Zeilen</b>(Z. 14–15)</div>
+    <div><b>Etwas auslassen</b>[…]</div>
+    <div><b>Etwas ändern oder ergänzen</b>[in eckigen Klammern]</div>
+    <div><b>Zitat im Zitat</b>‚einfache Anführungszeichen‘</div>
+  </div>
+  <p>Kurze Zitate in den eigenen Satz einbauen. Nur zitieren, was du danach erklärst.</p>
+</section>
+
+<section id="woerter" data-k="Wörter">
+  <h3><span class="nr">NACHSCHLAGEN</span>Wörter</h3>
+  <p class="ziel">Zum Verbinden</p>
+  <div class="paare">
+    <div><b>Reihenfolge</b>Ausgangspunkt ist · zunächst · darauf aufbauend · anschließend · schließlich</div>
+    <div><b>Begründung</b>denn · weil · da</div>
+    <div><b>Folge</b>daher · deshalb · folglich · somit · daraus leitet er ab</div>
+    <div><b>Gegensatz</b>jedoch · allerdings · dagegen · vielmehr · zwar … aber</div>
+    <div><b>Ergänzung</b>auch · zudem · darüber hinaus · als weiteren Grund</div>
+    <div><b>Beispiel</b>etwa · zum Beispiel · am Beispiel … zeigt er</div>
+    <div><b>Fazit</b>zusammenfassend · insgesamt</div>
+  </div>
+  <p class="ziel">Was der Autor tut</p>
+  <div class="paare">
+    <div><b>Thema</b>thematisiert · setzt sich auseinander mit · greift auf</div>
+    <div><b>Meinung</b>stellt die These auf · behauptet · vertritt die Position</div>
+    <div><b>Begründung</b>begründet · belegt · veranschaulicht · zeigt am Beispiel</div>
+    <div><b>Gedankengang</b>leitet über zu · vergleicht · stellt gegenüber · räumt ein · weitet aus</div>
+    <div><b>Schluss</b>folgert · leitet ab · fordert · plädiert für · appelliert an</div>
+    <div><b>Wertung</b>kritisiert · lobt · betont · hebt hervor</div>
+  </div>
+  <p class="ziel">Wie etwas wirkt</p>
+  <p>veranschaulicht · macht greifbar · betont · hebt hervor · verstärkt · spitzt zu · wertet auf · wertet ab · bindet den Leser ein · legt Zustimmung nahe · weckt Mitgefühl · schafft Nähe · wirkt eindringlich</p>
+</section>
+
+<section id="kontrolle" data-k="Kontrolle">
+  <h3><span class="nr">NACHSCHLAGEN</span>Kontrolle</h3>
+  <ul>
+    <li>Einleitung: Textsorte, Autor, Titel, Datum, Quelle, Thema</li>
+    <li>Einleitung endet mit dem Verstehensentwurf, der Schluss greift ihn auf</li>
+    <li>Jede Aussage über den Text hat eine Zeilenangabe</li>
+    <li>Zitate wörtlich genau, in Anführungszeichen</li>
+    <li>Jedes Sprachmittel: Name, Zitat, Wirkung</li>
+    <li>Sechs Abschnitte, jeder ein neuer Absatz</li>
+    <li>Präsens, kein „ich“, Autor mit Nachnamen</li>
+    <li>Konjunktiv, wo der Autor etwas behauptet</li>
+    <li>Kommas, „das“ oder „dass“</li>
   </ul>
-
-  <h4>Durchgang 2 · Hängt alles zusammen?</h4>
-  <ul class="check">
-    <li><label><input type="checkbox"><span>Sechs Abschnitte, sechs Absätze</span></label></li>
-    <li><label><input type="checkbox"><span>Jeder Abschnitt beginnt mit einer Überleitung</span></label></li>
-    <li><label><input type="checkbox"><span>Verbindungswörter: denn, daher, jedoch, zudem</span></label></li>
-  </ul>
-
-  <h4>Durchgang 3 · Stimmt die Sprache?</h4>
-  <ul class="check">
-    <li><label><input type="checkbox"><span>Überall Präsens</span></label></li>
-    <li><label><input type="checkbox"><span>Konjunktiv, wo der Autor etwas behauptet</span></label></li>
-    <li><label><input type="checkbox"><span>Kein „ich“, außer in der Stellungnahme</span></label></li>
-    <li><label><input type="checkbox"><span>Autor mit Nachnamen</span></label></li>
-    <li><label><input type="checkbox"><span>Kommas vor „dass“, „weil“, „der / die / das“</span></label></li>
-    <li><label><input type="checkbox"><span>„das“ oder „dass“, Groß- und Kleinschreibung</span></label></li>
-  </ul>
-  <a class="weiter" href="#inhalt"><span><small>Fertig</small>Zurück zur Übersicht</span></a>
 </section>
 
 </div>
 <script>
-  // Kopfleiste: Schritt, Unterpunkt und Fortschritt
+  // Kopfleiste: zeigt den Abschnitt und den Fortschritt im Aufsatz
   const wo = document.getElementById("wo");
   const bar = document.getElementById("bar");
   const abschnitte = [...document.querySelectorAll("section")];
-  const SCHRITTE = 13;
+  const TEILE = 6;
   function aktualisiere() {
     const y = window.scrollY + bar.offsetHeight + Math.min(60, window.innerHeight * 0.25);
     let aktiv = null;
     for (const s of abschnitte) if (s.getBoundingClientRect().top + window.scrollY <= y) aktiv = s;
     wo.textContent = "";
-    if (!aktiv) { bar.style.setProperty("--p", "4%"); return; }
-    let unter = null;
-    for (const h4 of aktiv.querySelectorAll("h4")) if (h4.getBoundingClientRect().top + window.scrollY <= y) unter = h4;
+    if (!aktiv) { bar.style.setProperty("--p", "0%"); return; }
     const n = Number(aktiv.dataset.n || 0);
+    const fertig = abschnitte.slice(0, abschnitte.indexOf(aktiv) + 1).filter(s => s.dataset.n).length;
+    bar.style.setProperty("--p", Math.round(fertig / TEILE * 100) + "%");
     const em = document.createElement("em");
-    em.textContent = n ? n + "/" + SCHRITTE : aktiv.dataset.k;
-    const vorher = abschnitte.slice(0, abschnitte.indexOf(aktiv) + 1).filter(s => s.dataset.n).length;
-    bar.style.setProperty("--p", Math.max(4, Math.round(vorher / SCHRITTE * 100)) + "%");
-    wo.append(em, unter ? unter.textContent.trim() : (n ? aktiv.dataset.k : ""));
+    em.textContent = n ? n + "/" + TEILE : aktiv.dataset.k;
+    wo.append(em, n ? aktiv.dataset.k : "");
   }
   window.addEventListener("scroll", aktualisiere, { passive: true });
   aktualisiere();
-
-  // Kontrollliste merkt sich die Haken auf diesem Gerät
-  const haken = [...document.querySelectorAll("ul.check input")];
-  let stand = [];
-  try { stand = JSON.parse(localStorage.getItem("sachtext-kontrolle") || "[]"); } catch (e) {}
-  haken.forEach((h, i) => {
-    h.checked = !!stand[i];
-    h.addEventListener("change", () => {
-      try { localStorage.setItem("sachtext-kontrolle", JSON.stringify(haken.map(x => x.checked))); } catch (e) {}
-    });
-  });
 </script>
 </body>
 </html>
