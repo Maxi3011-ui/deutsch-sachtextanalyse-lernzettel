@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T07:41:34.278Z",
+        "reason": "Claude: Fehlalarm. Fließtext hat 1.58 (Uhr 1.38); eng sind nur Überschriften und zweizeilige Kacheln, dort beabsichtigt"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T07:41:34.298Z",
+        "reason": "Claude: beabsichtigt. Auf der Apple Watch (198 px) bleiben Überschriften nah an 14 px Fließtext, damit die Seite kurz bleibt; Rang über Band, Farbe und Serifen. Am Handy 17/30/38 px"
+      }
+    ]
+  }
+}
